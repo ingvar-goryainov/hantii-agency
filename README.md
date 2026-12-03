@@ -1,6 +1,6 @@
-# Hantii Agency
+# Alvatii Agency
 
-Website for Hantii, a boutique recruiting agency for FinTech, MarTech and digital-driven businesses: **https://hantii.com**.
+Website for Alvatii, a boutique recruiting agency for FinTech, MarTech and digital-driven businesses: **https://alvatii.com**.
 
 One static page built with [Astro](https://astro.build), served by a Cloudflare Worker with static assets. Pushing to `main` deploys it.
 
@@ -32,19 +32,19 @@ To add a team member:
 2. Save it as `src/assets/team/<first>-<last>.jpg`.
 3. Import it in `src/data/site.ts` and add an entry to `team.members` (founders) or `people.members` (Team section).
 
-Colours, type and spacing come from the Hantii design system through [`src/styles/tokens.css`](src/styles/tokens.css).
+Colours, type and spacing come from the Alvatii design system through [`src/styles/tokens.css`](src/styles/tokens.css).
 
 ## Deployment
 
-The site runs as the Cloudflare Worker `hantii` (see [`wrangler.jsonc`](wrangler.jsonc)) on the custom domains `hantii.com` and `www.hantii.com`. The Worker redirects `www` and `http` to `https://hantii.com` and adds security headers.
+The site runs as the Cloudflare Worker `alvatii` (see [`wrangler.jsonc`](wrangler.jsonc)) on the custom domains `alvatii.com` and `www.alvatii.com`. The Worker redirects `www` and `http` to `https://alvatii.com` and adds security headers.
 
 One-time setup in the Cloudflare dashboard:
 
-1. **Workers & Pages → Create → Import a repository** and pick `ingvar-goryainov/hantii-agency`.
+1. **Workers & Pages → Create → Import a repository** and pick `ingvar-goryainov/alvatii-agency`.
 2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`, with production branch `main`.
-3. The `hantii.com` zone must be in the same Cloudflare account, with no existing A, AAAA or CNAME records on the apex or `www`. The custom domains create those records.
+3. The `alvatii.com` zone must be in the same Cloudflare account, with no existing A, AAAA or CNAME records on the apex or `www`. The custom domains create those records.
 
-After that, every merge to `main` deploys to production and other branches get `noindex` preview URLs. To roll back, open **Workers & Pages → hantii → Deployments**.
+After that, every merge to `main` deploys to production and other branches get `noindex` preview URLs. To roll back, open **Workers & Pages → alvatii → Deployments**.
 
 ## Docs
 

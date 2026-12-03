@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project
 
-Marketing site for **Hantii**, a boutique recruiting agency for FinTech, MarTech and digital-driven businesses, live at **https://hantii.com**. One landing page and a 404 page, built with Astro as a static site and served by a Cloudflare Worker with static assets. The brand is spelled "Hantii" everywhere.
+Marketing site for **Alvatii**, a boutique recruiting agency for FinTech, MarTech and digital-driven businesses, live at **https://alvatii.com**. One landing page and a 404 page, built with Astro as a static site and served by a Cloudflare Worker with static assets. The brand is spelled "Alvatii" everywhere.
 
 **Read before changing anything:**
 
@@ -49,7 +49,7 @@ Before you call a change done, all of these must pass: `npm run check`, `npm tes
 
 ## Brand rules (hard constraints)
 
-These come from the Hantii design system. Breaking one means the change is wrong, even if it looks better.
+These come from the Alvatii design system. Breaking one means the change is wrong, even if it looks better.
 
 - **Facts:** use only the approved figures: 10+ years in recruiting, 30 days average time to offer for niche roles, 500+ filled positions, 100% NDA and security. Never invent statistics, clients, logos, testimonials, awards, team names, roles or photos. "The first 100+ employees" is approved copy (About, Core team), not a fifth figure. The HeroFrame talent pipeline shows role titles only, never candidate names.
 - **Voice:** "we" talking to "you". Short, declarative, no hype, no emoji. Principle headings end with a full stop. Section titles use sentence case with the key phrase in `<strong>` at the end.

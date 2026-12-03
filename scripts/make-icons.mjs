@@ -8,8 +8,8 @@ import pngToIco from "png-to-ico";
 
 const root = new URL("../", import.meta.url);
 const out = (name) => new URL(`public/${name}`, root);
-const mark = await readFile(new URL("src/assets/brand/hantii-mark.png", root));
-const logo = await readFile(new URL("src/assets/brand/hantii-logo.png", root));
+const mark = await readFile(new URL("src/assets/brand/alvatii-mark.png", root));
+const logo = await readFile(new URL("src/assets/brand/alvatii-logo.png", root));
 
 // Values from src/styles/tokens.css (surface, surface-blush).
 const SURFACE = "#ffffff";

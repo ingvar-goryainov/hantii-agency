@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hantii",
+  "name": "alvatii",
   "main": "worker/index.ts",
   "compatibility_date": "2026-09-27",
   "assets": {
@@ -10,8 +10,8 @@
     "run_worker_first": true
   },
   "routes": [
-    { "pattern": "hantii.com", "custom_domain": true },
-    { "pattern": "www.hantii.com", "custom_domain": true }
+    { "pattern": "alvatii.com", "custom_domain": true },
+    { "pattern": "www.alvatii.com", "custom_domain": true }
   ],
   "workers_dev": true,
   "preview_urls": true,
@@ -19,7 +19,7 @@
   // without this block. Empty means previews inherit the settings above. `wrangler deploy` ignores it.
   "previews": {},
   "observability": { "enabled": true },
-  // Local `wrangler dev` would otherwise forward requests as the first route's host (hantii.com)
+  // Local `wrangler dev` would otherwise forward requests as the first route's host (alvatii.com)
   // and the Worker would redirect them to production.
   "dev": { "ip": "127.0.0.1", "port": 8787, "host": "localhost" }
 }

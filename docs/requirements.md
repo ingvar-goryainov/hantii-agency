@@ -1,23 +1,23 @@
-# Hantii Agency website — requirements
+# Alvatii Agency website — requirements
 
 | | |
 | --- | --- |
 | Status | v1.1 — revised 2026-10-23 for the updated design system (new hero, About and Team sections, contact form, motion) |
 | Owner | Ihor Pysmennyi |
-| Domain | `hantii.com` (Cloudflare) |
-| Design source | Hantii design system — https://claude.ai/artifact/9rnLwsg2jyT64C9VxSQhmB |
+| Domain | `alvatii.com` (Cloudflare). Renamed from Hantii on 2026-12-03; the old domain hantii.com is retired, with no redirect. |
+| Design source | Alvatii design system — https://claude.ai/artifact/9rnLwsg2jyT64C9VxSQhmB |
 | Related | [design.md](design.md) (how it is built), [../AGENTS.md](../AGENTS.md) (rules for coding agents) |
 
 ## 1. Purpose
 
-Hantii is a boutique recruiting agency for FinTech, MarTech and digital-driven businesses. The website is its public front door: it tells a hiring founder or manager, in under a minute, what Hantii recruits for, how it works, why it is different, and how to start a search.
+Alvatii is a boutique recruiting agency for FinTech, MarTech and digital-driven businesses. The website is its public front door: it tells a hiring founder or manager, in under a minute, what Alvatii recruits for, how it works, why it is different, and how to start a search.
 
 **Goals**
 
 1. Explain the offer and the markets served clearly enough that a qualified visitor contacts the team.
 2. Build trust through the brand's own principles and approved figures, never through invented proof.
 3. Make contacting the team frictionless: the email is visible, copyable and one click away.
-4. Look and behave exactly like the Hantii design system on every screen size.
+4. Look and behave exactly like the Alvatii design system on every screen size.
 
 **Primary audience:** founders, hiring managers and HR leads at startups and scale-ups in Web3 & Crypto, FinTech, MarTech, iGaming and AI & Deep Tech.
 **Secondary audience:** candidates checking the agency's credibility. v1 has no candidate-specific content.
@@ -30,7 +30,7 @@ Hantii is a boutique recruiting agency for FinTech, MarTech and digital-driven b
 - A contact form that hands the visitor a ready-to-send email (no backend, D3).
 - A branded 404 page.
 - Favicons, social share image, sitemap, robots.txt, structured data.
-- Hosting on Cloudflare at `hantii.com`, `www.hantii.com` redirecting to the apex, auto-deploy from the GitHub `main` branch.
+- Hosting on Cloudflare at `alvatii.com`, `www.alvatii.com` redirecting to the apex, auto-deploy from the GitHub `main` branch.
 
 **Out of scope (v1)** — each needs a separate decision before work starts
 
@@ -56,7 +56,7 @@ Section IDs in brackets are the page anchors.
 
 | ID | Requirement |
 | --- | --- |
-| FR-01 | **Header** — sticky at the top on all widths. Shows the Hantii mark and wordmark as two images (40px and 23px tall; 34px and 19.5px on phones) linking to the top of the home page, navigation to About, Domain, Cases, Approach, Why us, Advisory, Team, Contacts, and a small primary CONTACT US button to `#contacts`. |
+| FR-01 | **Header** — sticky at the top on all widths. Shows the Alvatii mark and wordmark as two images (40px and 23px tall; 34px and 19.5px on phones) linking to the top of the home page, navigation to About, Domain, Cases, Approach, Why us, Advisory, Team, Contacts, and a small primary CONTACT US button to `#contacts`. |
 | FR-02 | **Mobile menu** — below the header breakpoint the navigation collapses behind a menu button. The button exposes its state (`aria-expanded`), the panel closes on Esc, on outside click and when a link is chosen, and focus returns to the button. Without JavaScript the navigation stays reachable. |
 | FR-03 | **Hero** — eyebrow, h1 "We run the hire, you run the business." with the first clause on its own line and the second on a `violet-100` marker, three points with gem bullets, primary HIRE TOP TALENT with an arrow (to `#contacts`) and ghost OUR APPROACH (to `#approach`). The headline and points sit above the fold at 1366×768 and 390×844. The HeroFrame sits in the right column and stacks under the copy on narrow screens. |
 | FR-04 | **HeroFrame** — the blush blob behind a thin browser window, geometry copied from the design system. Inside the window, a snapshot of the talent pipeline: a "Talent pipeline" label, a Role / Status header and three role titles, each with an "Open to work" pill. Role titles only, never candidate names; on phones the pill stacks under the role. The caption sits inside the window as the table's footer. The blob drifts slowly and the rows slide in once; motion stops under `prefers-reduced-motion`. The drawing is hidden from assistive tech; the list and caption are not. |
@@ -65,17 +65,17 @@ Section IDs in brackets are the page anchors.
 | FR-07 | **Our approach** [`#approach`] — on the mist ground; heading plus four principle cards, each with the gem marker, a title and a short body. |
 | FR-08 | **Why choose us** [`#why`] — an intro column with a START A SEARCH button (to `#contacts`) that stays in view (sticky) while three items scroll past on desktop; the third item is a dark panel carrying "AI can't read people. We can." Stacks to one column on narrow screens. |
 | FR-09 | **Core team** [`#team`] — heading, a card per founder (4:5 portrait with name, role and LinkedIn button over it), then the one warm card: "A **boutique** team…", a line of body copy and TALK TO US (to `#contacts`). A member without a photo shows the placeholder state (gem on a mist-to-blush ground, "Photo coming soon"); a member without a LinkedIn URL shows no button. |
-| FR-10 | **Contacts** [`#contacts`] — dark panel with heading, lede, three rows (email as selectable text with a Copy button, LinkedIn, Instagram) and the contact form (FR-20). Copy puts `team@hantii.com` on the clipboard and announces "Copied" to screen readers; if copying is unavailable the button is hidden and the email stays selectable. |
-| FR-11 | **Footer** — mist ground; logo and a one-line description; Agency links (About us, Our domain, Cases, Our approach, Hiring Advisory, Core team, Team); Contacts (email, LinkedIn, Instagram); "© {year} Hantii Agency. All rights reserved." and "Recruiting for FinTech · Web3 · iGaming · AI". |
+| FR-10 | **Contacts** [`#contacts`] — dark panel with heading, lede, three rows (email as selectable text with a Copy button, LinkedIn, Instagram) and the contact form (FR-20). Copy puts `team@alvatii.com` on the clipboard and announces "Copied" to screen readers; if copying is unavailable the button is hidden and the email stays selectable. |
+| FR-11 | **Footer** — mist ground; logo and a one-line description; Agency links (About us, Our domain, Cases, Our approach, Hiring Advisory, Core team, Team); Contacts (email, LinkedIn, Instagram); "© {year} Alvatii Agency. All rights reserved." and "Recruiting for FinTech · Web3 · iGaming · AI". |
 | FR-12 | **404** — branded page for any unknown path, served with HTTP 404, with a way back to the homepage. |
-| FR-13 | **Metadata** — unique title and meta description, canonical URL `https://hantii.com/`, Open Graph and Twitter card tags with a 1200×630 share image, favicons (32, 48, SVG or PNG mark) and Apple touch icon, `theme-color`. |
+| FR-13 | **Metadata** — unique title and meta description, canonical URL `https://alvatii.com/`, Open Graph and Twitter card tags with a 1200×630 share image, favicons (32, 48, SVG or PNG mark) and Apple touch icon, `theme-color`. |
 | FR-14 | **Structured data** — JSON-LD `EmploymentAgency` with name, URL, logo, email and `sameAs` (LinkedIn, Instagram). |
-| FR-15 | **Crawling** — `sitemap-index.xml` generated at build; `robots.txt` allows all and points to the sitemap. Hosts other than `hantii.com` (e.g. preview URLs) send `X-Robots-Tag: noindex`. |
-| FR-16 | **Canonical host** — `www.hantii.com/*` answers 301 to `https://hantii.com/*`, keeping path and query. HTTP is upgraded to HTTPS. |
+| FR-15 | **Crawling** — `sitemap-index.xml` generated at build; `robots.txt` allows all and points to the sitemap. Hosts other than `alvatii.com` (e.g. preview URLs) send `X-Robots-Tag: noindex`. |
+| FR-16 | **Canonical host** — `www.alvatii.com/*` answers 301 to `https://alvatii.com/*`, keeping path and query. HTTP is upgraded to HTTPS. |
 | FR-17 | **In-page navigation** — anchor links scroll to their section without the sticky header covering the section heading; smooth scrolling only when reduced motion is not requested. |
 | FR-18 | **About us** [`#about`] — after the StatBand: heading, lede and the four industries as chips, with a 2×2 grid of the owner's industry pictures (§5.2) beside them on desktop and under the chips on narrower screens. The pictures are decorative (the chips name the industries); hovering a chip highlights its picture and the other way round. The header's "About" link points here. |
 | FR-19 | **Team** [`#people`] — heading and a card per team member (§5.2): 4:5 photo with the name and role under it, so the photo stays whole, and a LinkedIn button beside them when the member has a profile. The placeholder state of FR-09 applies. Linked from the footer, not the header. |
-| FR-20 | **Contact form** — Email (required: `danger` asterisk and a "* Required" note) and Message (optional), then SEND MESSAGE. An empty or invalid email shows "Enter an email address, like name@company.com." and focuses the field. A valid submit opens the visitor's email app with a message to team@hantii.com (subject, their message, their email as reply-to) and shows a status line that never claims the message was sent. Without JavaScript the form posts to its `mailto:` action and the browser validates the email. |
+| FR-20 | **Contact form** — Email (required: `danger` asterisk and a "* Required" note) and Message (optional), then SEND MESSAGE. An empty or invalid email shows "Enter an email address, like name@company.com." and focuses the field. A valid submit opens the visitor's email app with a message to team@alvatii.com (subject, their message, their email as reply-to) and shows a status line that never claims the message was sent. Without JavaScript the form posts to its `mailto:` action and the browser validates the email. |
 | FR-21 | **Motion** — sections rise 26px and fade in as they scroll into view (scroll-driven CSS, so content is never hidden where it can't animate); the hero marker draws in; the mark turns every 7s; hover lifts buttons 2px and cards 3px, zooms photos 4%, turns Domain rows `violet-600`, and highlights an About chip with its picture (`violet-600` border, picture zooms 4%). Everything stops under `prefers-reduced-motion`. |
 | FR-22 | **Cases** [`#cases`] — between Our domain and Our approach: heading and three case cards (§5.2), three across on desktop and one column ≤ 960px. Each card shows the result badge, the case title, three key facts and a READ CASE button. The button opens the full case on the same page (no reload, works on phones) in six blocks: Client → The brief → The challenge → The process → The outcome → What we learned / The takeaway, with lists as bulleted lists and nothing clipped (the reader scrolls). It closes with its close button, Esc or a tap outside; focus moves into it on open and back to the button on close. |
 | FR-23 | **Hiring Advisory** [`#advisory`] — right after Why choose us, on the mist ground: heading and four service cards, each with a title, a headline and a short description. Four across on desktop, 2×2 on tablets (≤ 1100px), one column on phones (≤ 640px). The first three are numbered 01–03 / 03 as consecutive steps (diagnosis → plan → implementation); the fourth is optional, marked with an "Add-on" badge and a dashed border. Under the cards, TALK TO US (to `#contacts`) is the section's one primary button. |
@@ -98,7 +98,7 @@ Section IDs in brackets are the page anchors.
 | 500+ | Filled positions |
 | 100% | NDA and security |
 
-Contacts (confirmed by the owner 2026-09-27): `team@hantii.com` · LinkedIn `https://www.linkedin.com/company/hantii-agency` · Instagram `https://www.instagram.com/hantii.agency`.
+Contacts (confirmed by the owner 2026-09-27): `team@alvatii.com` · LinkedIn `https://www.linkedin.com/company/alvatii` · Instagram `https://www.instagram.com/alvatii.agency`.
 
 Core team (supplied by the owner 2026-09-27), in this order:
 
@@ -116,11 +116,11 @@ Team (supplied by the owner 2026-10-23), in this order:
 | Inna Belova | Recruiter | https://www.linkedin.com/in/inna-belova-089355149/ | `src/assets/team/inna-belova.jpg` |
 | TeamMate (the agency's cat) | Chief Napping Officer | — | `src/assets/team/teammate.jpg`, alt "Our ginger cat wearing a collar and tie" |
 
-"From the first key hires to the first 100+ employees" (About, Core team) is approved copy describing a client's growth stages, not a figure about Hantii.
+"From the first key hires to the first 100+ employees" (About, Core team) is approved copy describing a client's growth stages, not a figure about Alvatii.
 
-Industry pictures (supplied by the owner 2026-10-24, cleared for commercial use on hantii.com), one per industry, in chip order: `src/assets/industries/web3-crypto.jpg`, `fintech.jpg`, `igaming.jpg`, `ai-deep-tech.jpg`. They illustrate the industries, not Hantii's clients; the crypto symbols in the Web3 picture are not client logos.
+Industry pictures (supplied by the owner 2026-10-24, cleared for commercial use on alvatii.com), one per industry, in chip order: `src/assets/industries/web3-crypto.jpg`, `fintech.jpg`, `igaming.jpg`, `ai-deep-tech.jpg`. They illustrate the industries, not Alvatii's clients; the crypto symbols in the Web3 picture are not client logos.
 
-Cases (supplied by the owner 2026-11-01): three anonymised searches, in this order, with their full texts in `src/data/site.ts` word for word. Their figures (profiles reviewed, screening calls, finalists, weeks to offer) describe that one search; they are not statistics about Hantii and never appear outside their case.
+Cases (supplied by the owner 2026-11-01): three anonymised searches, in this order, with their full texts in `src/data/site.ts` word for word. Their figures (profiles reviewed, screening calls, finalists, weeks to offer) describe that one search; they are not statistics about Alvatii and never appear outside their case.
 
 | Case | Badge | Key facts |
 | --- | --- | --- |
@@ -140,8 +140,8 @@ Never add statistics, client names or logos, testimonials, awards, team names, r
 The source of truth for wording is `src/data/site.ts`; this deck records the approved structure and lines.
 
 **Meta**
-- Title: Hantii — Boutique recruiting for FinTech, MarTech & digital-driven businesses
-- Description: Hantii is a boutique recruiting agency for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.
+- Title: Alvatii — Boutique recruiting for FinTech, MarTech & digital-driven businesses
+- Description: Alvatii is a boutique recruiting agency for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.
 
 **Hero**
 - Eyebrow: Boutique recruiting agency
@@ -210,17 +210,17 @@ The source of truth for wording is `src/data/site.ts`; this deck records the app
 - Eyebrow: Contacts
 - Title: Ready to build **the right team?**
 - Lede: Tell us about the role, the stage you're at and the timeline. We'll come back with an honest read of the market.
-- Rows: Email — team@hantii.com [COPY] · LinkedIn — hantii-agency · Instagram — @hantii.agency
+- Rows: Email — team@alvatii.com [COPY] · LinkedIn — alvatii · Instagram — @alvatii.agency
 - Form: Send us a message — Leave your email and we'll get back to you. · Email * · Message (optional) · * Required · SEND MESSAGE
 - Error: Enter an email address, like name@company.com.
 - After submit: Your email app should open with your message ready. Press Send there to reach us.
-- Email handed to the mail app: subject "New search via hantii.com"; body = the message, then "Reply to: {email}".
+- Email handed to the mail app: subject "New search via alvatii.com"; body = the message, then "Reply to: {email}".
 
 **Footer**
-- Hantii Agency is a boutique recruiting agency for FinTech, MarTech, and digital-driven businesses.
+- Alvatii Agency is a boutique recruiting agency for FinTech, MarTech, and digital-driven businesses.
 - Agency: About us · Our domain · Cases · Our approach · Hiring Advisory · Core team · Team
-- Contacts: team@hantii.com · LinkedIn · Instagram
-- © {year} Hantii Agency. All rights reserved. · Recruiting for FinTech · Web3 · iGaming · AI
+- Contacts: team@alvatii.com · LinkedIn · Instagram
+- © {year} Alvatii Agency. All rights reserved. · Recruiting for FinTech · Web3 · iGaming · AI
 
 **404**
 - Title: This page **doesn't exist.**
@@ -247,17 +247,17 @@ The source of truth for wording is `src/data/site.ts`; this deck records the app
 
 The release is accepted when all of the following hold on the production URL:
 
-1. `https://hantii.com/` loads over HTTPS and shows every section of §4 in order with the copy of §5.4 (or its approved revision).
-2. `https://www.hantii.com/any/path?x=1` answers 301 to `https://hantii.com/any/path?x=1`; `http://hantii.com/` ends on HTTPS.
+1. `https://alvatii.com/` loads over HTTPS and shows every section of §4 in order with the copy of §5.4 (or its approved revision).
+2. `https://www.alvatii.com/any/path?x=1` answers 301 to `https://alvatii.com/any/path?x=1`; `http://alvatii.com/` ends on HTTPS.
 3. An unknown path returns the branded 404 page with HTTP status 404.
 4. At 1440px, 768px and 375px widths the page matches the design system (colours, type, radii, split-weight titles, StatBand overlap, stacking) and has no horizontal scroll.
 5. Keyboard only: every link and button is reachable in order with a visible focus ring; the mobile menu opens, closes on Esc and returns focus.
-6. Copy puts `team@hantii.com` on the clipboard and a screen reader announces "Copied".
+6. Copy puts `team@alvatii.com` on the clipboard and a screen reader announces "Copied".
 7. With reduced motion on, nothing animates and anchor jumps are instant.
 8. Lighthouse mobile meets NFR-01; response headers meet NFR-07.
 9. Only the figures of §5.2 appear anywhere on the site; no invented names, clients or testimonials.
 10. A commit merged to `main` is live within minutes without any manual step.
-11. The contact form opens the visitor's email app with the message addressed to team@hantii.com and never claims the message was sent.
+11. The contact form opens the visitor's email app with the message addressed to team@alvatii.com and never claims the message was sent.
 
 ## 8. Owner inputs and open items
 
@@ -265,8 +265,8 @@ The release is accepted when all of the following hold on the production URL:
 | --- | --- | --- | --- |
 | O1 | Team: names, roles, LinkedIn URLs, portrait photos (4:5, at least 800×1000, head-and-shoulders) | FR-09, FR-19, public launch | Founders done 2026-09-27, team done 2026-10-23 (§5.2). Below the 800×1000 target after cropping: Alona 640×800, Yuliia 480×600, Anastasiia 384×480 (cut out, 2026-11-01), Inna 360×450. Fine on the ~270px Team cards; soft on high-DPI screens at tablet widths, where the cards are wider. Larger originals would help. |
 | O2 | Approve or edit the draft copy in §5.4 | Launch | Open |
-| O3 | Cloudflare: connect the GitHub repo in Workers & Pages; confirm `hantii.com` is in the same account and apex/www have no conflicting DNS records | FR-16, NFR-11 | Open |
+| O3 | Cloudflare: connect the GitHub repo in Workers & Pages; confirm `alvatii.com` is in the same account and apex/www have no conflicting DNS records | FR-16, NFR-11 | Open |
 | O4 | Google Fonts are loaded from Google as the design system specifies. Self-hosting them would remove the only third-party request, which matters for GDPR. With inlined CSS, Lighthouse mobile performance is already 100 using Google Fonts, so this is now a privacy decision rather than a speed one. Keep or self-host? | NFR-08 | Open — default: Google Fonts |
-| O5 | Vector (SVG) versions of the logo for sharper rendering and a smaller favicon | FR-01, FR-13 | Nice to have |
+| O5 | Vector (SVG) versions of the logo for sharper rendering and a smaller favicon | FR-01, FR-13 | SVG lockup received 2026-12-03 (`src/assets/brand/alvatii-logo.svg`); the brand PNGs are rendered from it. Using SVG directly in the page and favicon is still open. |
 | O6 | Privacy/legal notice page — not required while the site sets no cookies and collects no data. The contact form sends nothing to the site: it opens the visitor's own email app. Revisit if analytics or a form backend are added | Legal | Deferred |
 | O7 | Approve or edit the drafted titles of the two new sections: Cases "Recent searches, from brief **to accepted offer.**" and Hiring Advisory "Fix how you hire, **not just who.**" (the brief named the sections only) | FR-22, FR-23 | Open |

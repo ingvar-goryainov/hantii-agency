@@ -1,10 +1,10 @@
 /**
- * Host, header and cache policy for the hantii.com Worker (docs/design.md §10.3).
+ * Host, header and cache policy for the alvatii.com Worker (docs/design.md §10.3).
  * Kept out of index.ts: the Workers runtime treats every named export of the main
  * module as an entrypoint, so the main module may only export handlers.
  */
 
-export const APEX = "hantii.com";
+export const APEX = "alvatii.com";
 
 export const SECURITY_HEADERS: Record<string, string> = {
   "Content-Security-Policy": [
