@@ -53,7 +53,7 @@ src/
   assets/brand/alvatii-logo.png   lockup (2728×747, transparent): share image only
   assets/brand/alvatii-mark.png   split diamond (769×747, transparent)
   assets/brand/alvatii-wordmark.png  wordmark (1691×431, transparent)
-  assets/team/                   founders vlada-havriushova.jpg (1200×1500), alona-zolotoverkha.jpg (640×800);
+  assets/team/                   founders vlada-havriushova.jpg (1200×1500), alona-zolotoverkha.jpg (768×960);
                                  team anastasiia-ivanova.png (384×480, cut out), inna-belova.jpg (360×450), yuliia-pavelko.jpg (480×600),
                                  alina-minchukova.jpg (400×500),
                                  teammate.jpg (1120×1400): all 4:5, prepared per §12
@@ -611,5 +611,5 @@ Portrait sizing note: faces in the Team cards sit at the founders' eye line but 
 | A3 | Raster logos | The design system only ships PNGs; they are resized to WebP. SVG masters would be sharper and smaller (requirements O5). |
 | A4 | Google Fonts | Specified by the design system; the only third-party request (requirements O4). Self-hosting is a drop-in change: download the WOFF2 files to `public/fonts/`, add `@font-face`, remove the link and the two CSP origins. |
 | A5 | Astro script inlining vs strict CSP | Verified after every build (§9); fallback documented. |
-| A6 | Team portraits of uneven quality | Vlada's source is 3024×4032; Alona's is 800×800 (640×800 after cropping). Team sources were 1024×1024, 706×1040, 640×640 and 640×640 (Anastasiia 384×480 cut out, Inna 360×450, Yuliia 480×600, Alina 400×500 after cropping): fine on the ~213px desktop Team cards, soft on 2× screens at tablet widths. Swap in larger originals when available; no code change needed (requirements O1). |
+| A6 | Team portraits of uneven quality | Vlada's source is 3024×4032; Alona's is 1254×1254 (768×960 after cropping, replaced 2026-12-03). Team sources were 1024×1024, 706×1040, 640×640 and 640×640 (Anastasiia 384×480 cut out, Inna 360×450, Yuliia 480×600, Alina 400×500 after cropping): fine on the ~213px desktop Team cards, soft on 2× screens at tablet widths. Swap in larger originals when available; no code change needed (requirements O1). |
 | A7 | Mail-app handoff instead of a form backend | Visitors without a configured mail app get no email client; the handoff line, the visible email and Copy remain. A Worker endpoint (e.g. Email Routing) would need spam protection, rate limits and a privacy notice (requirements O6). |

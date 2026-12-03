@@ -254,7 +254,7 @@ The release is accepted when all of the following hold on the production URL:
 
 | # | Item | Needed for | Status |
 | --- | --- | --- | --- |
-| O1 | Team: names, roles, LinkedIn URLs, portrait photos (4:5, at least 800×1000, head-and-shoulders) | FR-09, FR-19, public launch | Founders done 2026-09-27, team done 2026-10-23, Alina added 2026-12-03 (§5.2). Below the 800×1000 target after cropping: Alona 640×800, Yuliia 480×600, Anastasiia 384×480 (cut out, 2026-11-01), Inna 360×450, Alina 400×500. Fine on the ~213px Team cards; soft on high-DPI screens at tablet widths, where the cards are wider. Larger originals would help. |
+| O1 | Team: names, roles, LinkedIn URLs, portrait photos (4:5, at least 800×1000, head-and-shoulders) | FR-09, FR-19, public launch | Founders done 2026-09-27, team done 2026-10-23, Alina added 2026-12-03 (§5.2). Alona's portrait was replaced 2026-12-03 (768×960). Below the 800×1000 target after cropping: Yuliia 480×600, Anastasiia 384×480 (cut out, 2026-11-01), Inna 360×450, Alina 400×500. Fine on the ~213px Team cards; soft on high-DPI screens at tablet widths, where the cards are wider. Larger originals would help. |
 | O2 | Approve or edit the draft copy in §5.4 | Launch | Open |
 | O3 | Cloudflare: connect the GitHub repo in Workers & Pages; confirm `alvatii.com` is in the same account and apex/www have no conflicting DNS records | FR-16, NFR-11 | Open |
 | O4 | Google Fonts are loaded from Google as the design system specifies. Self-hosting them would remove the only third-party request, which matters for GDPR. With inlined CSS, Lighthouse mobile performance is already 100 using Google Fonts, so this is now a privacy decision rather than a speed one. Keep or self-host? | NFR-08 | Open — default: Google Fonts |
