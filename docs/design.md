@@ -55,6 +55,7 @@ src/
   assets/brand/alvatii-wordmark.png  wordmark (1691×431, transparent)
   assets/team/                   founders vlada-havriushova.jpg (1200×1500), alona-zolotoverkha.jpg (640×800);
                                  team anastasiia-ivanova.png (384×480, cut out), inna-belova.jpg (360×450), yuliia-pavelko.jpg (480×600),
+                                 alina-minchukova.jpg (400×500),
                                  teammate.jpg (1120×1400): all 4:5, prepared per §12
   assets/industries/             About pictures web3-crypto.jpg, ai-deep-tech.jpg (960×720), fintech.jpg (752×564),
                                  igaming.jpg (508×381): all 4:3, prepared per §12
@@ -196,10 +197,9 @@ The 48px phone `stat` and 22px phone `list-large` are site decisions (the design
 | 5 | `Cases` | `#cases` | Cases | FR-22 |
 | 6 | `Approach` | `#approach` | Approach | FR-07 |
 | 7 | `WhyUs` | `#why` | Why us | FR-08 |
-| 8 | `Advisory` | `#advisory` | Advisory | FR-23 |
-| 9 | `Team` + `TeamCard` | `#team` | Team | FR-09 |
-| 10 | `People` + `TeamCard` | `#people` | (footer only) | FR-19 |
-| 11 | `Contacts` | `#contacts` | Contacts | FR-10, FR-20 |
+| 8 | `Team` + `TeamCard` | `#team` | Team | FR-09 |
+| 9 | `People` + `TeamCard` | `#people` | (footer only) | FR-19 |
+| 10 | `Contacts` | `#contacts` | Contacts | FR-10, FR-20 |
 | — | `Footer` (in `Base.astro`) | — | — | FR-11 |
 
 Landmarks: `<header>`, `<nav aria-label="Main">`, `<main id="main">` (skip-link target), one `<section aria-labelledby>` per block, `<footer>`. Exactly one `h1` (hero); every section title is an `h2`; card titles, case reader titles and the form title are `h3`, the case reader's block titles `h4`; the footer's column titles are `h2` (they follow `main`, so levels never skip). The header and footer logos link to `/#top`.
@@ -317,10 +317,10 @@ Two columns 5/7. Left: SectionHeading and the START A SEARCH primary (with arrow
 ### 7.11 Team, People and TeamCard
 **Core team** (`Team.astro`, `#team`): SectionHeading, then a grid (3 columns, 2 ≤ 860px, 1 ≤ 560px, gap `space-5`): a TeamCard per founder, then the warm card (`surface-blush`, `radius-lg`, padding `space-6`, the page's one blush card): a 32px Gem at the top, "A **boutique** team for…" in Geologica 300 26/1.25 `ink` with the strong word 700, the body in `t-body ink-muted`, and the TALK TO US primary at the bottom. At ≤ 860px the warm card spans the full row under the portraits.
 
-**Team** (`People.astro`, `#people`): SectionHeading, then a grid of TeamCards with `caption="below"`: 4 columns, 2 ≤ 960px (also on phones, gap `space-6` × `space-4`).
+**Team** (`People.astro`, `#people`): SectionHeading, then a grid of TeamCards with `caption="below"`: 5 columns, 2 ≤ 960px (also on phones, gap `space-6` × `space-4`).
 
 **TeamCard**: `<article>` with a 4:5 `.frame` (`radius-lg`, `overflow: hidden`).
-- With photo: `<Picture>` AVIF/WebP, `object-fit: cover`. Portraits are pre-cropped to 4:5 with the eye line at 41.5% from the top (§12), so faces align across cards and `object-position` stays centred. Widths 320/480/640, never above the source width (a smaller source adds its own width instead). `sizes` comes from the grid: founders `(max-width: 560px) calc(100vw - 32px), (max-width: 860px) 50vw, 360px`; team `(max-width: 960px) calc(50vw - 28px), 272px`. Lazy. Alt is "Portrait of {name}" unless the member has an `alt` (TeamMate). With motion allowed, the photo zooms to 1.04 on card hover.
+- With photo: `<Picture>` AVIF/WebP, `object-fit: cover`. Portraits are pre-cropped to 4:5 with the eye line at 41.5% from the top (§12), so faces align across cards and `object-position` stays centred. Widths 320/480/640, never above the source width (a smaller source adds its own width instead). `sizes` comes from the grid: founders `(max-width: 560px) calc(100vw - 32px), (max-width: 860px) 50vw, 360px`; team `(max-width: 960px) calc(50vw - 28px), 213px`. Lazy. Alt is "Portrait of {name}" unless the member has an `alt` (TeamMate). With motion allowed, the photo zooms to 1.04 on card hover.
 - `caption="overlay"` (founders): the caption sits at the bottom of the photo over `linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 92%, transparent), transparent)`, padding `space-5`: `h3.t-card-title ink-inverse` name, `p.t-eyebrow emerald-300` role; LinkedIn icon button (44×44, `surface-deep-raised`, `radius-md`, focus ring `violet-300`, `aria-label="<name> on LinkedIn"`) at the right.
 - `caption="below"` (team): the photo stays whole; under it, padding-top `space-4`, the name (`card-title` at 20px, `ink`) and role (`t-eyebrow aqua-700`), with the LinkedIn button (light: `surface`, `line` border, `ink` icon, `violet-600` border on hover) top-aligned beside them.
 - Placeholder (no photo): the frame gets `linear-gradient(160deg, var(--surface-mist), var(--surface-blush))` and a `line` border, a centred 64px Gem and the caption "Photo coming soon" (`t-caption ink-muted`); an overlay caption switches to `ink`/`aqua-700` with no gradient; no LinkedIn button when `linkedin` is null.
@@ -333,7 +333,7 @@ Container-width panel on `surface-deep` with the two corner glows, `radius-lg`, 
 The LinkedIn and Instagram links stretch over their whole row (`::after` overlay) so the target is the row's full ~78px height; their focus ring moves to the row via `.row:has(a:focus-visible)`. On phones the text keeps at least 180px (`flex: 1 1 180px`), so the Copy button wraps under the email instead of squeezing it. Right: the contact form card (§7.17). The logo is never placed in this panel (dark ground).
 
 ### 7.13 Footer
-`surface-mist`, padding-block `space-8` `space-6`. Top grid, 2fr/1fr/1fr (2 columns ≤ 860px with the first spanning, 1 column ≤ 400px), `line` hairline below: `Logo` linking to `/#top` and the one-line blurb (`t-caption ink-muted`) · `nav` "Agency" (About us, Our domain, Cases, Our approach, Hiring Advisory, Core team, Team) · "Contacts" (team@alvatii.com → `/#contacts`, LinkedIn, Instagram). Column titles are `h2.t-eyebrow aqua-700`; links are 15px `ink`, 44px tall, `violet-600` with an underline on hover. Bottom row (`t-caption ink-muted`, space-between, wraps): "© {year} Alvatii Agency. All rights reserved." (year at build time) and "Recruiting for FinTech · Web3 · iGaming · AI".
+`surface-mist`, padding-block `space-8` `space-6`. Top grid, 2fr/1fr/1fr (2 columns ≤ 860px with the first spanning, 1 column ≤ 400px), `line` hairline below: `Logo` linking to `/#top` and the one-line blurb (`t-caption ink-muted`) · `nav` "Agency" (About us, Our domain, Cases, Our approach, Core team, Team) · "Contacts" (team@alvatii.com → `/#contacts`, LinkedIn, Instagram). Column titles are `h2.t-eyebrow aqua-700`; links are 15px `ink`, 44px tall, `violet-600` with an underline on hover. Bottom row (`t-caption ink-muted`, space-between, wraps): "© {year} Alvatii Agency. All rights reserved." (year at build time) and "Recruiting for FinTech · Web3 · iGaming · AI".
 
 ### 7.14 Base layout
 `<html lang="en">`; `<head>`: charset, viewport, title, description, canonical, `theme-color #ffffff`, OG/Twitter tags (§11), icons, preconnect to `fonts.googleapis.com` and `fonts.gstatic.com` (crossorigin), Google Fonts stylesheet, JSON-LD, `<noscript><style>` for the no-JS rules (§9). `<body>`: skip link "Skip to content" (visible on focus) → Header → `<main id="main">` slot → Footer. Global focus style: `:focus-visible { outline: 3px solid var(--violet-600); outline-offset: 3px }`, `violet-300` inside `.on-deep`.
@@ -360,17 +360,14 @@ Behaviour is in §9. Without JS the browser validates the email and posts the fo
 All of it sits inside `prefers-reduced-motion: no-preference`; with reduced motion nothing moves and the count-up doesn't run.
 - Sections: `.section > .container` rises 26px and fades in over `entry 0%–40%` of a `view()` timeline, inside `@supports (animation-timeline: view())`. Browsers without scroll-driven animations show the content as is; nothing starts hidden.
 - Hero: the marker draws in once (background-size 0 → 100%, 0.9s after 0.3s); HeroFrame per §7.6; the mark per §7.15; stats per §9.
-- Hover: buttons lift 2px (arrow nudges 3px); `.card` lifts 3px with `shadow-float` (Cases and Advisory cards too); team photos zoom 4%; Domain rows and icons turn `violet-600` (colour only, also under reduced motion); an About chip and its picture highlight together and the picture zooms 4% (§7.16).
+- Hover: buttons lift 2px (arrow nudges 3px); `.card` lifts 3px with `shadow-float` (Cases cards too); team photos zoom 4%; Domain rows and icons turn `violet-600` (colour only, also under reduced motion); an About chip and its picture highlight together and the picture zooms 4% (§7.16).
 
 ### 7.19 Cases
 `Cases.astro`, `#cases`, between Domain and Approach, on `surface`. SectionHeading, then a `<ul>` grid of three `.card`s (3 columns, 1 ≤ 960px, gap `space-5`). Each card is a grid with rows `auto auto 1fr auto`, so the buttons line up: the result badge (`.hn-badge` with a 14px `check` icon) → `h3.t-card-title` → the three key facts as a `<ul>`, each Geologica 600 16px `ink-soft` with a `line` hairline above → READ CASE (ghost small: it repeats three times and the section has no primary).
 
 Reader: one `<div popover id="case-…" aria-labelledby>` per case, opened by READ CASE (`popovertarget`), so opening and closing need no JavaScript and the page never reloads. The Popover API gives Esc, light dismiss, top-layer stacking and focus return; the close button (`popovertargetaction="hide"`, 44×44, `x` icon, `aria-label="Close"`) has `autofocus`, so focus moves into the reader on open. Panel: `surface`, `line` border, `radius-lg`, `shadow-float`, centred, `min(760px, 100% − 2 × gutter)` wide, at most `100dvh − 2 × space-6` tall with `overflow-y: auto` (nothing is clipped; it scrolls). Backdrop: `surface-deep` at 55%. While a reader is open, `html:has(.reader:popover-open)` hides the page's overflow so the page behind doesn't scroll. Content: a sticky head row (badge and close button, `surface` ground, so the close button stays in reach) → `h3` title → six blocks, each with a `line` hairline above, an `h4.t-eyebrow aqua-700` title and paragraphs or a bulleted list (`t-body ink-muted`, `violet-600` markers). ≤ 640px the reader becomes a bottom sheet: full width, top corners rounded, at most `100dvh − space-7` tall.
 
-### 7.20 Advisory
-`Advisory.astro`, `#advisory`, right after WhyUs, on `surface-mist`. SectionHeading, then a `<ul>` grid of four `.card`s (4 columns, 2 ≤ 1100px, 1 ≤ 640px, gap `space-5`): a marker → `h3.t-card-title` → the headline (Open Sans 600 16px `ink`) → the description (`t-body ink-muted`). The marker on the three consecutive services is the step "01 / 03" … "03 / 03" (`t-eyebrow aqua-700`); the add-on service shows `.hn-badge--outline` "Add-on" instead, and its card has a dashed `line-strong` border, so it reads as optional and outside the sequence. Under the grid, `margin-top: space-7`, TALK TO US (primary with arrow, to `#contacts`): the section's one primary button.
-
-`.hn-badge` (`global.css`): inline-flex, padding 7px 12px, `radius-sm`, Montserrat 700 12px uppercase with .06em tracking, `emerald-100` ground and `emerald-800` text. `.hn-badge--outline`: transparent ground, `line-strong` border, `ink-muted` text.
+`.hn-badge` (`global.css`): inline-flex, padding 7px 12px, `radius-sm`, Montserrat 700 12px uppercase with .06em tracking, `emerald-100` ground and `emerald-800` text.
 
 ## 8. Content model (`src/data/site.ts`)
 
@@ -391,7 +388,6 @@ export interface Principle { title: string; body: string }
 export interface WhyItem { title: string; emphasis?: string; body: string; tone: "light" | "deep" }
 export interface CaseBlock { title: string; body: (string | string[])[] }   // string = paragraph, string[] = bulleted list
 export interface CaseStudy { id: string; title: string; badge: string; highlights: string[]; blocks: CaseBlock[] }  // id = reader popover id
-export interface Service { title: string; headline: string; body: string; addOn?: boolean }
 export interface TeamMember {
   name: string; role: string;
   photo: ImageMetadata | null;       // import from src/assets/team/<slug>.jpg (or .png for a cutout)
@@ -410,7 +406,6 @@ export const domain: Heading & { industriesTitle; industries: IndustryRow[4]; fu
 export const cases: Heading & { read; close; items: CaseStudy[3] };   // texts word for word from the owner (requirements §5.2)
 export const approach: Heading & { principles: Principle[4] };
 export const why: Heading & { cta: Link; items: WhyItem[3] };
-export const advisory: Heading & { addOn; cta: Link; services: Service[4] };
 export const team: Heading & { photoPending; members: TeamMember[]; card: { title: { before, strong, after }; body; cta: Link } };
 export const people: Heading & { members: TeamMember[] };
 export const contact: Heading & { rows; copy: { idle, done, fallback };
@@ -583,7 +578,7 @@ Fonts: one Google Fonts CSS2 request with `display=swap`, preconnected. The v1.1
 
 Cutout portrait (Anastasiia, at the owner's request 2026-11-01): the background was removed from the 1024×1024 original with macOS Vision (`VNGenerateForegroundInstanceMaskRequest`, via a one-off Swift script). Edge pixels that are partly transparent took the colour of the nearby opaque hair, so the bright window behind her doesn't leave a light fringe on dark grounds. The result was cropped with sharp to 384×480 by the rules above (eye line 41.5%, about 31% brow-to-chin) and saved as an RGBA PNG without metadata. In the card, the transparent area shows the frame's `surface-mist` ground; `<Picture>` keeps the alpha in AVIF/WebP.
 
-Portrait sizing note: faces in the Team cards sit at the founders' eye line but not exactly at their scale. Yuliia's selfie is already as wide as the source allows, and Anastasiia's and Inna's were cropped to about 31% brow-to-chin to keep enough pixels.
+Portrait sizing note: faces in the Team cards sit at the founders' eye line but not exactly at their scale. Yuliia's selfie is already as wide as the source allows, and Anastasiia's and Inna's were cropped to about 31% brow-to-chin to keep enough pixels. Alina's 640×640 source (2026-12-03) has too little room above the head for the 41.5% eye line, so it was cropped to 400×500 from the top edge: eye line at about 33%, brow-to-chin about 40%.
 
 ## 13. Accessibility checklist
 
@@ -616,5 +611,5 @@ Portrait sizing note: faces in the Team cards sit at the founders' eye line but 
 | A3 | Raster logos | The design system only ships PNGs; they are resized to WebP. SVG masters would be sharper and smaller (requirements O5). |
 | A4 | Google Fonts | Specified by the design system; the only third-party request (requirements O4). Self-hosting is a drop-in change: download the WOFF2 files to `public/fonts/`, add `@font-face`, remove the link and the two CSP origins. |
 | A5 | Astro script inlining vs strict CSP | Verified after every build (§9); fallback documented. |
-| A6 | Team portraits of uneven quality | Vlada's source is 3024×4032; Alona's is 800×800 (640×800 after cropping). Team sources were 1024×1024, 706×1040 and 640×640 (Anastasiia 384×480 cut out, Inna 360×450, Yuliia 480×600 after cropping): fine on the ~272px desktop Team cards, soft on 2× screens at tablet widths. Swap in larger originals when available; no code change needed (requirements O1). |
+| A6 | Team portraits of uneven quality | Vlada's source is 3024×4032; Alona's is 800×800 (640×800 after cropping). Team sources were 1024×1024, 706×1040, 640×640 and 640×640 (Anastasiia 384×480 cut out, Inna 360×450, Yuliia 480×600, Alina 400×500 after cropping): fine on the ~213px desktop Team cards, soft on 2× screens at tablet widths. Swap in larger originals when available; no code change needed (requirements O1). |
 | A7 | Mail-app handoff instead of a form backend | Visitors without a configured mail app get no email client; the handoff line, the visible email and Copy remain. A Worker endpoint (e.g. Email Routing) would need spam protection, rate limits and a privacy notice (requirements O6). |
