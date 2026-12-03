@@ -9,6 +9,7 @@ import alona from "../assets/team/alona-zolotoverkha.jpg";
 import anastasiia from "../assets/team/anastasiia-ivanova.png";
 import yuliia from "../assets/team/yuliia-pavelko.jpg";
 import inna from "../assets/team/inna-belova.jpg";
+import alina from "../assets/team/alina-minchukova.jpg";
 import teammate from "../assets/team/teammate.jpg";
 import web3Crypto from "../assets/industries/web3-crypto.jpg";
 import fintech from "../assets/industries/fintech.jpg";
@@ -40,7 +41,6 @@ export interface CaseStudy {
   highlights: string[];
   blocks: CaseBlock[];
 }
-export interface Service { title: string; headline: string; body: string; addOn?: boolean }
 export interface TeamMember {
   name: string;
   role: string;
@@ -75,7 +75,6 @@ export const site = {
     { label: "Cases", href: "/#cases" },
     { label: "Approach", href: "/#approach" },
     { label: "Why us", href: "/#why" },
-    { label: "Advisory", href: "/#advisory" },
     { label: "Team", href: "/#team" },
     { label: "Contacts", href: "/#contacts" },
   ] satisfies Link[],
@@ -351,37 +350,6 @@ export const why: Heading & { cta: Link; items: WhyItem[] } = {
   ],
 };
 
-/** Services supplied by the owner 2026-11-01. The first three run in sequence; the add-on is optional. */
-export const advisory: Heading & { addOn: string; cta: Link; services: Service[] } = {
-  eyebrow: "Hiring Advisory",
-  title: { lead: "Fix how you hire,", strong: "not just who." },
-  addOn: "Add-on",
-  cta: { label: "Talk to us", href: "#contacts" },
-  services: [
-    {
-      title: "Hiring Audit",
-      headline: "What's slowing your hiring down?",
-      body: "We dig into your hiring process, find what's getting in the way, and recommend what to fix first.",
-    },
-    {
-      title: "Hiring Audit & Action Plan",
-      headline: "Know what to fix. And how.",
-      body: "Get a clear diagnosis and a practical action plan — with priorities, owners, and milestones.",
-    },
-    {
-      title: "Hands-on Implementation",
-      headline: "Let's make it work.",
-      body: "We work alongside your team to put changes into practice, test them on real roles, and fine-tune what needs adjusting.",
-    },
-    {
-      title: "Ongoing Hiring Support",
-      headline: "Keep your hiring on track.",
-      body: "Ongoing support to help your team set priorities, tackle hiring challenges, and keep things moving.",
-      addOn: true,
-    },
-  ],
-};
-
 export const team: Heading & {
   photoPending: string;
   members: TeamMember[];
@@ -432,6 +400,12 @@ export const people: Heading & { members: TeamMember[] } = {
       role: "Recruiter",
       photo: inna,
       linkedin: "https://www.linkedin.com/in/inna-belova-089355149/",
+    },
+    {
+      name: "Alina Minchukova",
+      role: "SMM Strategy & Launch",
+      photo: alina,
+      linkedin: "https://www.linkedin.com/in/alina-m-a4b9651b8/",
     },
     {
       name: "TeamMate",
@@ -495,7 +469,6 @@ export const footer = {
     { label: "Our domain", href: "/#domain" },
     { label: "Cases", href: "/#cases" },
     { label: "Our approach", href: "/#approach" },
-    { label: "Hiring Advisory", href: "/#advisory" },
     { label: "Core team", href: "/#team" },
     { label: "Team", href: "/#people" },
   ] satisfies Link[],
