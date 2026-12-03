@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hantii.com/sitemap-index.xml
+Sitemap: https://alvatii.com/sitemap-index.xml

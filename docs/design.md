@@ -1,21 +1,21 @@
-# Hantii Agency website — technical design
+# Alvatii Agency website — technical design
 
 | | |
 | --- | --- |
 | Status | v1.1 — implemented; updated 2026-10-23 for the revised design system; kept in sync with the code |
 | Implements | [requirements.md](requirements.md) (FR/NFR IDs referenced below) |
-| Upstream design system | https://claude.ai/artifact/9rnLwsg2jyT64C9VxSQhmB ("Hantii": tokens, brand book, Button, SectionHeading, StatBand, HeroFrame, logos) |
+| Upstream design system | https://claude.ai/artifact/9rnLwsg2jyT64C9VxSQhmB ("Alvatii": tokens, brand book, Button, SectionHeading, StatBand, HeroFrame, logos) |
 
 The upstream design system is the source of truth for visual values. This document mirrors it (§4, §7.6) so the repo is self-contained; when they disagree, the design system wins and this file is updated.
 
 ## 1. Architecture
 
 ```
- Visitor ──HTTPS──▶ Cloudflare edge (hantii.com, www.hantii.com — Workers custom domains)
+ Visitor ──HTTPS──▶ Cloudflare edge (alvatii.com, www.alvatii.com — Workers custom domains)
                           │
                           ▼
-                 Worker "hantii"  (worker/index.ts, runs first on every request)
-                   ├─ http:// or www. host ─▶ 301 https://hantii.com{path}{query}
+                 Worker "alvatii"  (worker/index.ts, runs first on every request)
+                   ├─ http:// or www. host ─▶ 301 https://alvatii.com{path}{query}
                    └─ otherwise ─▶ env.ASSETS.fetch(request)  ──▶  static files built by Astro (dist/)
                                     └─ adds security, cache and robots headers to the response
 
@@ -35,7 +35,7 @@ README.md                      human quick start
 docs/requirements.md           what and why
 docs/design.md                 this file
 package.json  package-lock.json  .node-version (22)  .gitignore
-astro.config.mjs               site "https://hantii.com", integrations [sitemap()], output "static"
+astro.config.mjs               site "https://alvatii.com", integrations [sitemap()], output "static"
 tsconfig.json                  extends astro/tsconfigs/strict, excludes worker/
 wrangler.jsonc                 Worker + assets + custom domains (§10.1)
 worker/
@@ -49,9 +49,10 @@ scripts/
 public/
   favicon.ico  favicon-32.png  favicon-48.png  apple-touch-icon.png  og-image.png  robots.txt
 src/
-  assets/brand/hantii-logo.png   lockup (2409×747, transparent): share image only
-  assets/brand/hantii-mark.png   split diamond (770×747, transparent)
-  assets/brand/hantii-wordmark.png  wordmark (1536×431, transparent)
+  assets/brand/alvatii-logo.svg   master lockup (vector, from the owner); the three PNGs below are rendered from it
+  assets/brand/alvatii-logo.png   lockup (2728×747, transparent): share image only
+  assets/brand/alvatii-mark.png   split diamond (769×747, transparent)
+  assets/brand/alvatii-wordmark.png  wordmark (1691×431, transparent)
   assets/team/                   founders vlada-havriushova.jpg (1200×1500), alona-zolotoverkha.jpg (640×800);
                                  team anastasiia-ivanova.png (384×480, cut out), inna-belova.jpg (360×450), yuliia-pavelko.jpg (480×600),
                                  teammate.jpg (1120×1400): all 4:5, prepared per §12
@@ -250,7 +251,7 @@ Props: `href?` (renders `<a>`; without it a `<button>` with `type?: "button" | "
 Eyebrow (Gem + label) → `h2.t-section-title` with one `<strong>` phrase at the end → optional lede. Classes `hn-heading` (grid, gap `space-4`, max-width 720px), `hn-eyebrow` (`aqua-700` on light, `emerald-300` on `surface-deep` via a `tone="deep"` prop). Props: `heading` (`{ eyebrow, title: { lead, strong }, lede? }`), `id` (for `aria-labelledby`), `level?: 1 | 2` (the 404 page uses 1). On `surface-deep` the colours switch via the `.on-deep` ancestor class, not a prop. The space between `lead` and `strong` is written as `{" "}`: Astro's HTML compression otherwise drops it. Hyphenated compounds in the title ("digital-driven") are wrapped in `.nowrap` so they never break at the hyphen.
 
 ### 7.5 Header
-Sticky, `surface` background with a `line` bottom border once scrolled past 8px (CSS scroll-driven animation where supported, otherwise always on — no JS). Row: `Logo` (§7.15) in a link to `/#top` with `aria-label="Hantii — home"` · nav links (`t-nav`, `ink`, hover underline 2px `violet-600`) · CONTACT US small primary.
+Sticky, `surface` background with a `line` bottom border once scrolled past 8px (CSS scroll-driven animation where supported, otherwise always on — no JS). Row: `Logo` (§7.15) in a link to `/#top` with `aria-label="Alvatii — home"` · nav links (`t-nav`, `ink`, hover underline 2px `violet-600`) · CONTACT US small primary.
 
 Mobile (≤ 960px): nav links hidden; a menu `<button popovertarget="menu">` (44×44, `menu` icon, `aria-label="Menu"`) opens `<div id="menu" popover>`: fixed panel under the header, `inset-inline: var(--space-4)`, `surface`, `radius-lg`, `line` border, `shadow-float`, links stacked at 44px min height, CONTACT US full width. The Popover API gives Esc, light dismiss, top-layer stacking and focus return without JavaScript; `site.ts` only closes the popover when a link inside it is clicked (FR-02).
 
@@ -326,13 +327,13 @@ Two columns 5/7. Left: SectionHeading and the START A SEARCH primary (with arrow
 
 ### 7.12 Contacts
 Container-width panel on `surface-deep` with the two corner glows, `radius-lg`, padding `space-8` (`space-6` × `space-4` ≤ 640px), in a `.section--end` section. Two columns (one ≤ 960px), aligned to the top. Left: SectionHeading (on `.on-deep`: title `ink-inverse`, strong in `emerald-300`, lede `ink-inverse-muted`), then a list of three rows, each `surface-deep-raised`, `line-deep` border, `radius-md`, padding `space-4`:
-- Email: `mail` icon · label "Email" · `<span class="email" id="contact-email">team@hantii.com</span>` (`user-select: all`) · Copy button (`copy` icon + "Copy", 44px tall, `aria-describedby` a visually hidden `aria-live="polite"` status).
-- LinkedIn: icon · "LinkedIn" · link text "hantii-agency" → company URL, `rel="noopener"`, opens in the same tab.
-- Instagram: icon · "Instagram" · "@hantii.agency" → profile URL.
+- Email: `mail` icon · label "Email" · `<span class="email" id="contact-email">team@alvatii.com</span>` (`user-select: all`) · Copy button (`copy` icon + "Copy", 44px tall, `aria-describedby` a visually hidden `aria-live="polite"` status).
+- LinkedIn: icon · "LinkedIn" · link text "alvatii" → company URL, `rel="noopener"`, opens in the same tab.
+- Instagram: icon · "Instagram" · "@alvatii.agency" → profile URL.
 The LinkedIn and Instagram links stretch over their whole row (`::after` overlay) so the target is the row's full ~78px height; their focus ring moves to the row via `.row:has(a:focus-visible)`. On phones the text keeps at least 180px (`flex: 1 1 180px`), so the Copy button wraps under the email instead of squeezing it. Right: the contact form card (§7.17). The logo is never placed in this panel (dark ground).
 
 ### 7.13 Footer
-`surface-mist`, padding-block `space-8` `space-6`. Top grid, 2fr/1fr/1fr (2 columns ≤ 860px with the first spanning, 1 column ≤ 400px), `line` hairline below: `Logo` linking to `/#top` and the one-line blurb (`t-caption ink-muted`) · `nav` "Agency" (About us, Our domain, Cases, Our approach, Hiring Advisory, Core team, Team) · "Contacts" (team@hantii.com → `/#contacts`, LinkedIn, Instagram). Column titles are `h2.t-eyebrow aqua-700`; links are 15px `ink`, 44px tall, `violet-600` with an underline on hover. Bottom row (`t-caption ink-muted`, space-between, wraps): "© {year} Hantii Agency. All rights reserved." (year at build time) and "Recruiting for FinTech · Web3 · iGaming · AI".
+`surface-mist`, padding-block `space-8` `space-6`. Top grid, 2fr/1fr/1fr (2 columns ≤ 860px with the first spanning, 1 column ≤ 400px), `line` hairline below: `Logo` linking to `/#top` and the one-line blurb (`t-caption ink-muted`) · `nav` "Agency" (About us, Our domain, Cases, Our approach, Hiring Advisory, Core team, Team) · "Contacts" (team@alvatii.com → `/#contacts`, LinkedIn, Instagram). Column titles are `h2.t-eyebrow aqua-700`; links are 15px `ink`, 44px tall, `violet-600` with an underline on hover. Bottom row (`t-caption ink-muted`, space-between, wraps): "© {year} Alvatii Agency. All rights reserved." (year at build time) and "Recruiting for FinTech · Web3 · iGaming · AI".
 
 ### 7.14 Base layout
 `<html lang="en">`; `<head>`: charset, viewport, title, description, canonical, `theme-color #ffffff`, OG/Twitter tags (§11), icons, preconnect to `fonts.googleapis.com` and `fonts.gstatic.com` (crossorigin), Google Fonts stylesheet, JSON-LD, `<noscript><style>` for the no-JS rules (§9). `<body>`: skip link "Skip to content" (visible on focus) → Header → `<main id="main">` slot → Footer. Global focus style: `:focus-visible { outline: 3px solid var(--violet-600); outline-offset: 3px }`, `violet-300` inside `.on-deep`.
@@ -347,7 +348,7 @@ The LinkedIn and Instagram links stretch over their whole row (`::after` overlay
 - Highlight: hovering a chip or a picture highlights both (`:has()`, one rule per industry by position): `violet-600` border, chip text `violet-600` (colour only, also under reduced motion), and with motion allowed the picture zooms to 1.04 over 0.5s. Browsers without `:has()` show no highlight.
 
 ### 7.17 Contact form
-A `surface` card (`radius-lg`, padding `space-6`; `space-5` × `space-4` on phones) inside the Contacts panel, so focus rings inside it switch back to `violet-600`. `<form action="mailto:team@hantii.com" method="post" enctype="text/plain" data-mail-form>` with `data-to`, `data-subject`, `data-reply-to`:
+A `surface` card (`radius-lg`, padding `space-6`; `space-5` × `space-4` on phones) inside the Contacts panel, so focus rings inside it switch back to `violet-600`. `<form action="mailto:team@alvatii.com" method="post" enctype="text/plain" data-mail-form>` with `data-to`, `data-subject`, `data-reply-to`:
 - `h3.t-card-title` "Send us a message" and the lede (`ink-muted`).
 - Email: `label` (Open Sans 600 14px) with a `danger` asterisk (`aria-hidden`) → `input type=email required autocomplete=email` → `p.error` (`danger`, 14px, `hidden`).
 - Message (optional): `textarea`, 128px min height, vertical resize.
@@ -456,7 +457,7 @@ Stylesheets go the other way: `build.inlineStylesheets: "always"` puts the page'
 ```jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hantii",
+  "name": "alvatii",
   "main": "worker/index.ts",
   "compatibility_date": "2026-09-27",
   "assets": {
@@ -466,8 +467,8 @@ Stylesheets go the other way: `build.inlineStylesheets: "always"` puts the page'
     "run_worker_first": true
   },
   "routes": [
-    { "pattern": "hantii.com", "custom_domain": true },
-    { "pattern": "www.hantii.com", "custom_domain": true }
+    { "pattern": "alvatii.com", "custom_domain": true },
+    { "pattern": "www.alvatii.com", "custom_domain": true }
   ],
   "workers_dev": true,
   "preview_urls": true,
@@ -477,7 +478,7 @@ Stylesheets go the other way: `build.inlineStylesheets: "always"` puts the page'
 }
 ```
 
-`previews: {}` is required by `wrangler preview`, the non-production deploy command (§10.4); empty means previews inherit the top-level settings, and `wrangler deploy` ignores it. `dev.host` matters: without it, `wrangler dev` forwards local requests as the first route's host (`hantii.com`) and the Worker redirects them to production.
+`previews: {}` is required by `wrangler preview`, the non-production deploy command (§10.4); empty means previews inherit the top-level settings, and `wrangler deploy` ignores it. `dev.host` matters: without it, `wrangler dev` forwards local requests as the first route's host (`alvatii.com`) and the Worker redirects them to production.
 
 Custom domains create the apex and `www` DNS records and certificates automatically; the deploy fails if conflicting A/AAAA/CNAME records already exist (requirements O3).
 
@@ -528,7 +529,7 @@ The redirect applies only to the production hostnames; `*.workers.dev` preview h
 
 ### 10.4 Deployment
 
-Workers Builds, connected once in the Cloudflare dashboard (Workers & Pages → Create → Import a repository → `ingvar-goryainov/hantii-agency`):
+Workers Builds, connected once in the Cloudflare dashboard (Workers & Pages → Create → Import a repository → `ingvar-goryainov/alvatii-agency`):
 
 | Setting | Value |
 | --- | --- |
@@ -539,31 +540,31 @@ Workers Builds, connected once in the Cloudflare dashboard (Workers & Pages → 
 | Root directory | `/` |
 | Node version | from `.node-version` (22) |
 
-A failed build leaves the previous version live. Rollback: Workers & Pages → hantii → Deployments → roll back to a previous version.
+A failed build leaves the previous version live. Rollback: Workers & Pages → alvatii → Deployments → roll back to a previous version.
 
 ## 11. SEO and sharing
 
-- `<title>` and `<meta name="description">` from `site.meta`; canonical `https://hantii.com/` (404 page: `noindex`).
-- Open Graph: `og:type website`, `og:site_name Hantii`, `og:title`, `og:description`, `og:url`, `og:image https://hantii.com/og-image.png` (1200×630), `og:image:alt`; `twitter:card summary_large_image`.
+- `<title>` and `<meta name="description">` from `site.meta`; canonical `https://alvatii.com/` (404 page: `noindex`).
+- Open Graph: `og:type website`, `og:site_name Alvatii`, `og:title`, `og:description`, `og:url`, `og:image https://alvatii.com/og-image.png` (1200×630), `og:image:alt`; `twitter:card summary_large_image`.
 - `og-image.png`: white ground, the HeroFrame blob in `surface-blush` on the right, the lockup on the left; generated by `scripts/make-icons.mjs` from the brand PNGs and the blob path, then committed.
-- Icons: `favicon.ico` (16/32/48), `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` (180, mark on white with 12% padding), all from `hantii-mark.png`.
+- Icons: `favicon.ico` (16/32/48), `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` (180, mark on white with 12% padding), all from `alvatii-mark.png`.
 - JSON-LD:
 
 ```json
 { "@context": "https://schema.org", "@type": "EmploymentAgency",
-  "name": "Hantii", "alternateName": "Hantii Agency", "url": "https://hantii.com/",
-  "logo": "https://hantii.com/apple-touch-icon.png", "email": "team@hantii.com",
+  "name": "Alvatii", "alternateName": "Alvatii Agency", "url": "https://alvatii.com/",
+  "logo": "https://alvatii.com/apple-touch-icon.png", "email": "team@alvatii.com",
   "description": "<site.meta.description>",
-  "sameAs": ["https://www.linkedin.com/company/hantii-agency", "https://www.instagram.com/hantii.agency"] }
+  "sameAs": ["https://www.linkedin.com/company/alvatii", "https://www.instagram.com/alvatii.agency"] }
 ```
 
-- `@astrojs/sitemap` emits `sitemap-index.xml`; `public/robots.txt`: `User-agent: *`, `Allow: /`, `Sitemap: https://hantii.com/sitemap-index.xml`.
+- `@astrojs/sitemap` emits `sitemap-index.xml`; `public/robots.txt`: `User-agent: *`, `Allow: /`, `Sitemap: https://alvatii.com/sitemap-index.xml`.
 
 ## 12. Images and fonts
 
 | Asset | Source | Output |
 | --- | --- | --- |
-| Header/footer logo | `src/assets/brand/hantii-mark.png`, `hantii-wordmark.png` | Two `<Image>`s, WebP at 1x/2x of the rendered height (mark 40px, wordmark 23px), `loading="eager"` in the header, `lazy` in the footer |
+| Header/footer logo | `src/assets/brand/alvatii-mark.png`, `alvatii-wordmark.png` | Two `<Image>`s, WebP at 1x/2x of the rendered height (mark 40px, wordmark 23px), `loading="eager"` in the header, `lazy` in the footer |
 | Team portraits | `src/assets/team/*.jpg` (prepared as below) | `<Picture>` AVIF/WebP at 320/480/640 widths (never above the source), lazy, explicit width/height (no CLS) |
 | About industry pictures | `src/assets/industries/*.jpg` (prepared as below) | `<Picture>` AVIF/WebP at 240/480/720 widths (never above the source), lazy, explicit width/height (no CLS) |
 | Icons, OG image | brand PNGs | `public/`, generated once by `npm run icons` |
@@ -604,7 +605,7 @@ Portrait sizing note: faces in the Team cards sit at the founders' eye line but 
 | Visual | `npm run preview`, then the browser at 1440, 768 and 375 wide: each section against §5–§7; no horizontal scroll |
 | Interaction | Keyboard pass; menu open/Esc/link-close; Copy + screen-reader announcement; form: empty/invalid email shows the error and focuses the field, a valid submit opens a `mailto:` with subject, message and reply-to and shows the handoff line; no-JS form posts to `mailto:`; reduced motion: no animations, final figures |
 | Quality | Lighthouse mobile on the preview and on production (NFR-01) |
-| Production | `curl -sI https://hantii.com` (200 + headers), `curl -sI https://www.hantii.com/x?y=1` (301 → `https://hantii.com/x?y=1`), `curl -sI https://hantii.com/nope` (404) |
+| Production | `curl -sI https://alvatii.com` (200 + headers), `curl -sI https://www.alvatii.com/x?y=1` (301 → `https://alvatii.com/x?y=1`), `curl -sI https://alvatii.com/nope` (404) |
 
 ## 15. Decisions and risks
 

@@ -1,5 +1,5 @@
 /**
- * hantii.com edge Worker (docs/design.md §10). Runs before static assets on every request:
+ * alvatii.com edge Worker (docs/design.md §10). Runs before static assets on every request:
  * canonical host and HTTPS redirects, then security, cache and robots headers on asset responses.
  */
 import { APEX, SECURITY_HEADERS, cacheControl } from "./policy";

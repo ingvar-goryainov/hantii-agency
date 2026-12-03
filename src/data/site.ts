@@ -1,5 +1,5 @@
 /**
- * All copy and content for hantii.com. Components hold no user-facing text.
+ * All copy and content for alvatii.com. Components hold no user-facing text.
  * Source: docs/requirements.md §5 (approved facts, team, copy deck).
  * Only the owner-approved figures and people may appear here.
  */
@@ -52,22 +52,22 @@ export interface TeamMember {
 }
 
 export const contacts = {
-  email: "team@hantii.com",
-  linkedin: "https://www.linkedin.com/company/hantii-agency",
-  linkedinLabel: "hantii-agency",
-  instagram: "https://www.instagram.com/hantii.agency",
-  instagramLabel: "@hantii.agency",
+  email: "team@alvatii.com",
+  linkedin: "https://www.linkedin.com/company/alvatii",
+  linkedinLabel: "alvatii",
+  instagram: "https://www.instagram.com/alvatii.agency",
+  instagramLabel: "@alvatii.agency",
 } as const;
 
 export const site = {
-  url: "https://hantii.com",
-  name: "Hantii",
-  legalName: "Hantii Agency",
+  url: "https://alvatii.com",
+  name: "Alvatii",
+  legalName: "Alvatii Agency",
   meta: {
-    title: "Hantii — Boutique recruiting for FinTech, MarTech & digital-driven businesses",
+    title: "Alvatii — Boutique recruiting for FinTech, MarTech & digital-driven businesses",
     description:
-      "Hantii is a boutique recruiting agency for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.",
-    ogImageAlt: "Hantii — boutique recruiting agency",
+      "Alvatii is a boutique recruiting agency for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.",
+    ogImageAlt: "Alvatii — boutique recruiting agency",
   },
   nav: [
     { label: "About", href: "/#about" },
@@ -474,7 +474,7 @@ export const contact: Heading & {
     message: "Message (optional)",
     required: "Required",
     submit: "Send message",
-    subject: "New search via hantii.com",
+    subject: "New search via alvatii.com",
     replyTo: "Reply to:",
     handoff: "Your email app should open with your message ready. Press Send there to reach us.",
   },
@@ -488,7 +488,7 @@ export const notFound: Heading & { cta: Link } = {
 };
 
 export const footer = {
-  blurb: "Hantii Agency is a boutique recruiting agency for FinTech, MarTech, and digital-driven businesses.",
+  blurb: "Alvatii Agency is a boutique recruiting agency for FinTech, MarTech, and digital-driven businesses.",
   agencyTitle: "Agency",
   agency: [
     { label: "About us", href: "/#about" },

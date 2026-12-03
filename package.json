@@ -1,9 +1,9 @@
 {
-  "name": "hantii-agency",
+  "name": "alvatii-agency",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Hantii Agency website — hantii.com",
+  "description": "Alvatii Agency website — alvatii.com",
   "engines": {
     "node": ">=22.12.0"
   },
