@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project
 
-Marketing site for **Alvatii**, a boutique recruiting agency for FinTech, MarTech and digital-driven businesses, live at **https://alvatii.com**. One landing page and a 404 page, built with Astro as a static site and served by a Cloudflare Worker with static assets. The brand is spelled "Alvatii" everywhere.
+Marketing site for **Alvatii**, a boutique recruiting partner for FinTech, MarTech and digital-driven businesses, live at **https://alvatii.com**. One landing page and a 404 page, built with Astro as a static site and served by a Cloudflare Worker with static assets. The brand is spelled "Alvatii" everywhere.
 
 **Read before changing anything:**
 

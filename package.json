@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Alvatii Agency website — alvatii.com",
+  "description": "Alvatii Partner website — alvatii.com",
   "engines": {
     "node": ">=22.12.0"
   },

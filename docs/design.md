@@ -1,4 +1,4 @@
-# Alvatii Agency website — technical design
+# Alvatii Partner website — technical design
 
 | | |
 | --- | --- |
@@ -256,7 +256,7 @@ Sticky, `surface` background with a `line` bottom border once scrolled past 8px 
 Mobile (≤ 960px): nav links hidden; a menu `<button popovertarget="menu">` (44×44, `menu` icon, `aria-label="Menu"`) opens `<div id="menu" popover>`: fixed panel under the header, `inset-inline: var(--space-4)`, `surface`, `radius-lg`, `line` border, `shadow-float`, links stacked at 44px min height, CONTACT US full width. The Popover API gives Esc, light dismiss, top-layer stacking and focus return without JavaScript; `site.ts` only closes the popover when a link inside it is clicked (FR-02).
 
 ### 7.6 Hero and HeroFrame
-Two columns (copy 7/12, frame 5/12, gap `space-8`), stacking at 1020px. Padding: top `space-6` (`space-5` on phones), bottom `space-9` for the StatBand overlap. Copy: eyebrow (Gem + "Boutique recruiting agency") → `h1.t-hero` all `ink`: the first clause in a block span, the second in `.marker` (a `violet-100` `linear-gradient` background, 86% tall, `box-decoration-break: clone`) → `ul.points`, three items in `ink-soft` 18/1.6 with a 14px Gem bullet → button row (gap `space-3`): primary with arrow, ghost. The headline and points sit above the fold at 1366×768 and 390×844 (measured: points end at 501px and 577px).
+Two columns (copy 7/12, frame 5/12, gap `space-8`), stacking at 1020px. Padding: top `space-6` (`space-5` on phones), bottom `space-9` for the StatBand overlap. Copy: eyebrow (Gem + "Boutique recruiting partner") → `h1.t-hero` all `ink`: the first clause in a block span, the second in `.marker` (a `violet-100` `linear-gradient` background, 86% tall, `box-decoration-break: clone`) → `ul.points`, three items in `ink-soft` 18/1.6 with a 14px Gem bullet → button row (gap `space-3`): primary with arrow, ghost. The headline and points sit above the fold at 1366×768 and 390×844 (measured: points end at 501px and 577px).
 
 HeroFrame — keep this geometry exactly (viewBox `436 208 284 250`):
 
@@ -329,11 +329,11 @@ Two columns 5/7. Left: SectionHeading and the START A SEARCH primary (with arrow
 Container-width panel on `surface-deep` with the two corner glows, `radius-lg`, padding `space-8` (`space-6` × `space-4` ≤ 640px), in a `.section--end` section. Two columns (one ≤ 960px), aligned to the top. Left: SectionHeading (on `.on-deep`: title `ink-inverse`, strong in `emerald-300`, lede `ink-inverse-muted`), then a list of three rows, each `surface-deep-raised`, `line-deep` border, `radius-md`, padding `space-4`:
 - Email: `mail` icon · label "Email" · `<span class="email" id="contact-email">team@alvatii.com</span>` (`user-select: all`) · Copy button (`copy` icon + "Copy", 44px tall, `aria-describedby` a visually hidden `aria-live="polite"` status).
 - LinkedIn: icon · "LinkedIn" · link text "alvatii" → company URL, `rel="noopener"`, opens in the same tab.
-- Instagram: icon · "Instagram" · "@alvatii.agency" → profile URL.
+- Instagram: icon · "Instagram" · "@alvatii.partner" → profile URL.
 The LinkedIn and Instagram links stretch over their whole row (`::after` overlay) so the target is the row's full ~78px height; their focus ring moves to the row via `.row:has(a:focus-visible)`. On phones the text keeps at least 180px (`flex: 1 1 180px`), so the Copy button wraps under the email instead of squeezing it. Right: the contact form card (§7.17). The logo is never placed in this panel (dark ground).
 
 ### 7.13 Footer
-`surface-mist`, padding-block `space-8` `space-6`. Top grid, 2fr/1fr/1fr (2 columns ≤ 860px with the first spanning, 1 column ≤ 400px), `line` hairline below: `Logo` linking to `/#top` and the one-line blurb (`t-caption ink-muted`) · `nav` "Agency" (About us, Our domain, Cases, Our approach, Core team, Team) · "Contacts" (team@alvatii.com → `/#contacts`, LinkedIn, Instagram). Column titles are `h2.t-eyebrow aqua-700`; links are 15px `ink`, 44px tall, `violet-600` with an underline on hover. Bottom row (`t-caption ink-muted`, space-between, wraps): "© {year} Alvatii Agency. All rights reserved." (year at build time) and "Recruiting for FinTech · Web3 · iGaming · AI".
+`surface-mist`, padding-block `space-8` `space-6`. Top grid, 2fr/1fr/1fr (2 columns ≤ 860px with the first spanning, 1 column ≤ 400px), `line` hairline below: `Logo` linking to `/#top` and the one-line blurb (`t-caption ink-muted`) · `nav` "Partner" (About us, Our domain, Cases, Our approach, Core team, Team) · "Contacts" (team@alvatii.com → `/#contacts`, LinkedIn, Instagram). Column titles are `h2.t-eyebrow aqua-700`; links are 15px `ink`, 44px tall, `violet-600` with an underline on hover. Bottom row (`t-caption ink-muted`, space-between, wraps): "© {year} Alvatii Partner. All rights reserved." (year at build time) and "Recruiting for FinTech · Web3 · iGaming · AI".
 
 ### 7.14 Base layout
 `<html lang="en">`; `<head>`: charset, viewport, title, description, canonical, `theme-color #ffffff`, OG/Twitter tags (§11), icons, preconnect to `fonts.googleapis.com` and `fonts.gstatic.com` (crossorigin), Google Fonts stylesheet, JSON-LD, `<noscript><style>` for the no-JS rules (§9). `<body>`: skip link "Skip to content" (visible on focus) → Header → `<main id="main">` slot → Footer. Global focus style: `:focus-visible { outline: 3px solid var(--violet-600); outline-offset: 3px }`, `violet-300` inside `.on-deep`.
@@ -411,7 +411,7 @@ export const people: Heading & { members: TeamMember[] };
 export const contact: Heading & { rows; copy: { idle, done, fallback };
   form: { title, lede, email, emailError, message, required, submit, subject, replyTo, handoff } };
 export const notFound: Heading & { cta: Link };
-export const footer = { blurb, agencyTitle, agency: Link[7], contactsTitle, emailHref, copyright(year), tagline };
+export const footer = { blurb, partnerTitle, partner: Link[7], contactsTitle, emailHref, copyright(year), tagline };
 ```
 
 Copy values come from requirements §5.4. The founders, in order (the Team section's `people.members` follow the same shape; TeamMate has no LinkedIn URL):
@@ -547,10 +547,10 @@ A failed build leaves the previous version live. Rollback: Workers & Pages → a
 
 ```json
 { "@context": "https://schema.org", "@type": "EmploymentAgency",
-  "name": "Alvatii", "alternateName": "Alvatii Agency", "url": "https://alvatii.com/",
+  "name": "Alvatii", "alternateName": "Alvatii Partner", "url": "https://alvatii.com/",
   "logo": "https://alvatii.com/apple-touch-icon.png", "email": "team@alvatii.com",
   "description": "<site.meta.description>",
-  "sameAs": ["https://www.linkedin.com/company/alvatii", "https://www.instagram.com/alvatii.agency"] }
+  "sameAs": ["https://www.linkedin.com/company/alvatii", "https://www.instagram.com/alvatii.partner/"] }
 ```
 
 - `@astrojs/sitemap` emits `sitemap-index.xml`; `public/robots.txt`: `User-agent: *`, `Allow: /`, `Sitemap: https://alvatii.com/sitemap-index.xml`.

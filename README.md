@@ -1,6 +1,6 @@
-# Alvatii Agency
+# Alvatii Partner
 
-Website for Alvatii, a boutique recruiting agency for FinTech, MarTech and digital-driven businesses: **https://alvatii.com**.
+Website for Alvatii, a boutique recruiting partner for FinTech, MarTech and digital-driven businesses: **https://alvatii.com**.
 
 One static page built with [Astro](https://astro.build), served by a Cloudflare Worker with static assets. Pushing to `main` deploys it.
 

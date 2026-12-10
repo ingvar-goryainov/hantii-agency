@@ -1,5 +1,5 @@
 ---
-/** Footer (FR-11): mist ground, logo and blurb, agency links, contacts, copyright line. */
+/** Footer (FR-11): mist ground, logo and blurb, partner links, contacts, copyright line. */
 import Logo from "./Logo.astro";
 import { contact, contacts, footer } from "../data/site";
 
@@ -13,10 +13,10 @@ const year = new Date().getFullYear();
         <a class="brand" href="/#top" aria-label="Alvatii — home"><Logo /></a>
         <p class="t-caption blurb">{footer.blurb}</p>
       </div>
-      <nav aria-labelledby="footer-agency">
-        <h2 id="footer-agency" class="t-eyebrow col-title">{footer.agencyTitle}</h2>
+      <nav aria-labelledby="footer-partner">
+        <h2 id="footer-partner" class="t-eyebrow col-title">{footer.partnerTitle}</h2>
         <ul class="links">
-          {footer.agency.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {footer.partner.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
       </nav>
       <div>
