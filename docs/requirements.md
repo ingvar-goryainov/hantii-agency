@@ -1,4 +1,4 @@
-# Alvatii Agency website — requirements
+# Alvatii Partner website — requirements
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-Alvatii is a boutique recruiting agency for FinTech, MarTech and digital-driven businesses. The website is its public front door: it tells a hiring founder or manager, in under a minute, what Alvatii recruits for, how it works, why it is different, and how to start a search.
+Alvatii is a boutique recruiting partner for FinTech, MarTech and digital-driven businesses. The website is its public front door: it tells a hiring founder or manager, in under a minute, what Alvatii recruits for, how it works, why it is different, and how to start a search.
 
 **Goals**
 
@@ -20,7 +20,7 @@ Alvatii is a boutique recruiting agency for FinTech, MarTech and digital-driven 
 4. Look and behave exactly like the Alvatii design system on every screen size.
 
 **Primary audience:** founders, hiring managers and HR leads at startups and scale-ups in Web3 & Crypto, FinTech, MarTech, iGaming and AI & Deep Tech.
-**Secondary audience:** candidates checking the agency's credibility. v1 has no candidate-specific content.
+**Secondary audience:** candidates checking the partner's credibility. v1 has no candidate-specific content.
 
 ## 2. Scope
 
@@ -66,7 +66,7 @@ Section IDs in brackets are the page anchors.
 | FR-08 | **Why choose us** [`#why`] — an intro column with a START A SEARCH button (to `#contacts`) that stays in view (sticky) while three items scroll past on desktop; the third item is a dark panel carrying "AI can't read people. We can." Stacks to one column on narrow screens. |
 | FR-09 | **Core team** [`#team`] — heading, a card per founder (4:5 portrait with name, role and LinkedIn button over it), then the one warm card: "A **boutique** team…", a line of body copy and TALK TO US (to `#contacts`). A member without a photo shows the placeholder state (gem on a mist-to-blush ground, "Photo coming soon"); a member without a LinkedIn URL shows no button. |
 | FR-10 | **Contacts** [`#contacts`] — dark panel with heading, lede, three rows (email as selectable text with a Copy button, LinkedIn, Instagram) and the contact form (FR-20). Copy puts `team@alvatii.com` on the clipboard and announces "Copied" to screen readers; if copying is unavailable the button is hidden and the email stays selectable. |
-| FR-11 | **Footer** — mist ground; logo and a one-line description; Agency links (About us, Our domain, Cases, Our approach, Core team, Team); Contacts (email, LinkedIn, Instagram); "© {year} Alvatii Agency. All rights reserved." and "Recruiting for FinTech · Web3 · iGaming · AI". |
+| FR-11 | **Footer** — mist ground; logo and a one-line description; Partner links (About us, Our domain, Cases, Our approach, Core team, Team); Contacts (email, LinkedIn, Instagram); "© {year} Alvatii Partner. All rights reserved." and "Recruiting for FinTech · Web3 · iGaming · AI". |
 | FR-12 | **404** — branded page for any unknown path, served with HTTP 404, with a way back to the homepage. |
 | FR-13 | **Metadata** — unique title and meta description, canonical URL `https://alvatii.com/`, Open Graph and Twitter card tags with a 1200×630 share image, favicons (32, 48, SVG or PNG mark) and Apple touch icon, `theme-color`. |
 | FR-14 | **Structured data** — JSON-LD `EmploymentAgency` with name, URL, logo, email and `sameAs` (LinkedIn, Instagram). |
@@ -83,7 +83,7 @@ Section IDs in brackets are the page anchors.
 
 ### 5.1 Voice
 
-- "We" (the agency) speaking to "you" (the hiring founder or manager). Short, declarative sentences. No hype, no superlatives, no emoji.
+- "We" (the partner) speaking to "you" (the hiring founder or manager). Short, declarative sentences. No hype, no superlatives, no emoji.
 - Principle headings are sentences ending in a full stop ("We protect your time."). Section titles use sentence case with the key phrase at the end set in bold.
 - Buttons are uppercase verbs, one to three words: HIRE TOP TALENT, CONTACT US, START A SEARCH, OUR APPROACH, TALK TO US, SEND MESSAGE.
 - Markets and functions are named exactly as in FR-06.
@@ -97,7 +97,7 @@ Section IDs in brackets are the page anchors.
 | 500+ | Filled positions |
 | 100% | NDA and security |
 
-Contacts (confirmed by the owner 2026-09-27): `team@alvatii.com` · LinkedIn `https://www.linkedin.com/company/alvatii` · Instagram `https://www.instagram.com/alvatii.agency`.
+Contacts (confirmed by the owner 2026-09-27): `team@alvatii.com` · LinkedIn `https://www.linkedin.com/company/alvatii` · Instagram `https://www.instagram.com/alvatii.partner/`.
 
 Core team (supplied by the owner 2026-09-27), in this order:
 
@@ -114,7 +114,7 @@ Team (supplied by the owner 2026-10-23), in this order:
 | Yuliia Pavelko | Recruiter | https://www.linkedin.com/in/yuliia-pavelko-45b643387/ | `src/assets/team/yuliia-pavelko.jpg` |
 | Inna Belova | Recruiter | https://www.linkedin.com/in/inna-belova-089355149/ | `src/assets/team/inna-belova.jpg` |
 | Alina Minchukova | SMM Strategy & Launch | https://www.linkedin.com/in/alina-m-a4b9651b8/ | `src/assets/team/alina-minchukova.jpg` (added 2026-12-03) |
-| TeamMate (the agency's cat) | Chief Napping Officer | — | `src/assets/team/teammate.jpg`, alt "Our ginger cat wearing a collar and tie" |
+| TeamMate (the partner's cat) | Chief Napping Officer | — | `src/assets/team/teammate.jpg`, alt "Our ginger cat wearing a collar and tie" |
 
 "From the first key hires to the first 100+ employees" (About, Core team) is approved copy describing a client's growth stages, not a figure about Alvatii.
 
@@ -132,7 +132,7 @@ Never add statistics, client names or logos, testimonials, awards, team names, r
 
 ### 5.3 Placeholder policy
 
-- Every team member shown is real and listed in §5.2 (the people, and the agency's cat). A future member supplied without a photo uses the placeholder state of FR-09 ("Photo coming soon"); without a LinkedIn URL, no button. Never add made-up members to fill the grid.
+- Every team member shown is real and listed in §5.2 (the people, and the partner's cat). A future member supplied without a photo uses the placeholder state of FR-09 ("Photo coming soon"); without a LinkedIn URL, no button. Never add made-up members to fill the grid.
 - The HeroFrame pipeline shows role titles only. Never candidate names.
 
 ### 5.4 Copy deck (v1.1 — supplied by the owner 2026-10-23 with the design-system layout)
@@ -141,10 +141,10 @@ The source of truth for wording is `src/data/site.ts`; this deck records the app
 
 **Meta**
 - Title: Alvatii — Boutique recruiting for FinTech, MarTech & digital-driven businesses
-- Description: Alvatii is a boutique recruiting agency for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.
+- Description: Alvatii is a boutique recruiting partner for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.
 
 **Hero**
-- Eyebrow: Boutique recruiting agency
+- Eyebrow: Boutique recruiting partner
 - H1: We run the hire, / **you run the business.** (marker)
 - Points: We've been in-house recruiters, so we know exactly where hiring breaks: slow processes, mismatched hires, managers buried in CVs. · We focus on people who stay and grow with your company, not placements that only look good on paper. · We run the hire end to end, so your managers talk only to finalists and spend their time on the business.
 - Buttons: HIRE TOP TALENT → · OUR APPROACH
@@ -154,8 +154,8 @@ The source of truth for wording is `src/data/site.ts`; this deck records the app
 
 **About us**
 - Eyebrow: About us
-- Title: A boutique recruiting agency for **FinTech, MarTech & digital-driven businesses.**
-- Lede: We help ambitious startups build the right team at every stage of growth, from the first key hires to the first 100+ employees.
+- Title: A boutique recruiting partner for **FinTech, MarTech & digital-driven businesses.**
+- Lede: We help growing businesses hire the people who actually move the needle, from engineers to specialists in fast-moving digital industries.
 - Chips: Web3 & Crypto · FinTech · iGaming · AI & Deep Tech
 - Pictures: one per chip (§5.2), decorative, no captions
 
@@ -201,17 +201,17 @@ The source of truth for wording is `src/data/site.ts`; this deck records the app
 - Eyebrow: Contacts
 - Title: Ready to build **the right team?**
 - Lede: Tell us about the role, the stage you're at and the timeline. We'll come back with an honest read of the market.
-- Rows: Email — team@alvatii.com [COPY] · LinkedIn — alvatii · Instagram — @alvatii.agency
+- Rows: Email — team@alvatii.com [COPY] · LinkedIn — alvatii · Instagram — @alvatii.partner
 - Form: Send us a message — Leave your email and we'll get back to you. · Email * · Message (optional) · * Required · SEND MESSAGE
 - Error: Enter an email address, like name@company.com.
 - After submit: Your email app should open with your message ready. Press Send there to reach us.
 - Email handed to the mail app: subject "New search via alvatii.com"; body = the message, then "Reply to: {email}".
 
 **Footer**
-- Alvatii Agency is a boutique recruiting agency for FinTech, MarTech, and digital-driven businesses.
-- Agency: About us · Our domain · Cases · Our approach · Core team · Team
+- Alvatii Partner is a boutique recruiting partner for FinTech, MarTech, and digital-driven businesses.
+- Partner: About us · Our domain · Cases · Our approach · Core team · Team
 - Contacts: team@alvatii.com · LinkedIn · Instagram
-- © {year} Alvatii Agency. All rights reserved. · Recruiting for FinTech · Web3 · iGaming · AI
+- © {year} Alvatii Partner. All rights reserved. · Recruiting for FinTech · Web3 · iGaming · AI
 
 **404**
 - Title: This page **doesn't exist.**

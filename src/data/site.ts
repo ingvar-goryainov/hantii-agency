@@ -55,19 +55,19 @@ export const contacts = {
   email: "team@alvatii.com",
   linkedin: "https://www.linkedin.com/company/alvatii",
   linkedinLabel: "alvatii",
-  instagram: "https://www.instagram.com/alvatii.agency",
-  instagramLabel: "@alvatii.agency",
+  instagram: "https://www.instagram.com/alvatii.partner/",
+  instagramLabel: "@alvatii.partner",
 } as const;
 
 export const site = {
   url: "https://alvatii.com",
   name: "Alvatii",
-  legalName: "Alvatii Agency",
+  legalName: "Alvatii Partner",
   meta: {
     title: "Alvatii — Boutique recruiting for FinTech, MarTech & digital-driven businesses",
     description:
-      "Alvatii is a boutique recruiting agency for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.",
-    ogImageAlt: "Alvatii — boutique recruiting agency",
+      "Alvatii is a boutique recruiting partner for FinTech, MarTech, Web3, iGaming and AI businesses. 10+ years in recruiting, 500+ filled positions.",
+    ogImageAlt: "Alvatii — boutique recruiting partner",
   },
   nav: [
     { label: "About", href: "/#about" },
@@ -82,7 +82,7 @@ export const site = {
 } as const;
 
 export const hero = {
-  eyebrow: "Boutique recruiting agency",
+  eyebrow: "Boutique recruiting partner",
   /** The h1: the first clause on its own line, the second on the violet marker. */
   title: { first: "We run the hire,", second: "you run the business." },
   points: [
@@ -114,8 +114,8 @@ export const stats: { heading: string; items: Stat[] } = {
 
 export const about: Heading = {
   eyebrow: "About us",
-  title: { lead: "A boutique recruiting agency for", strong: "FinTech, MarTech & digital-driven businesses." },
-  lede: "We help ambitious startups build the right team at every stage of growth, from the first key hires to the first 100+ employees.",
+  title: { lead: "A boutique recruiting partner for", strong: "FinTech, MarTech & digital-driven businesses." },
+  lede: "We help growing businesses hire the people who actually move the needle, from engineers to specialists in fast-moving digital industries.",
 };
 
 export const domain: Heading & {
@@ -462,9 +462,9 @@ export const notFound: Heading & { cta: Link } = {
 };
 
 export const footer = {
-  blurb: "Alvatii Agency is a boutique recruiting agency for FinTech, MarTech, and digital-driven businesses.",
-  agencyTitle: "Agency",
-  agency: [
+  blurb: "Alvatii Partner is a boutique recruiting partner for FinTech, MarTech, and digital-driven businesses.",
+  partnerTitle: "Partner",
+  partner: [
     { label: "About us", href: "/#about" },
     { label: "Our domain", href: "/#domain" },
     { label: "Cases", href: "/#cases" },
