@@ -53,7 +53,7 @@ src/
   assets/brand/alvatii-logo.png   lockup (2728×747, transparent): share image only
   assets/brand/alvatii-mark.png   split diamond (769×747, transparent)
   assets/brand/alvatii-wordmark.png  wordmark (1691×431, transparent)
-  assets/team/                   founders vlada-havriushova.jpg (1200×1500), alona-zolotoverkha.jpg (768×960);
+  assets/team/                   core team vlada-havriushova.jpg (1200×1500), alona-zolotoverkha.jpg (768×960);
                                  team anastasiia-ivanova.png (384×480, cut out), inna-belova.jpg (360×450), yuliia-pavelko.jpg (480×600),
                                  alina-minchukova.jpg (400×500),
                                  teammate.jpg (1120×1400): all 4:5, prepared per §12
@@ -136,7 +136,7 @@ Each style is a utility class `.t-<name>`. Sizes marked → scale fluidly with `
 | `section-title` | display | 48px → 32px / 1.1 | 300 (+`<strong>` 700) | -0.015em | Section h2, key phrase bold at the end |
 | `stat` | display | 64px → 48px / 1 | 300 | -0.02em | StatBand figures, `tabular-nums` |
 | `list-large` | display | 28px → 22px / 1.2 | 400 | -0.01em | Domain rows |
-| `card-title` | display | 22px / 1.25 | 600 | -0.01em | Principle, why-us and founder titles; 20px on Team cards |
+| `card-title` | display | 22px / 1.25 | 600 | -0.01em | Principle, why-us and core-team titles; 20px on Team cards |
 | `lede` | body | 18px / 1.6 | 400 | — | Intro paragraph, `ink-muted` |
 | `body` | body | 16px / 1.65 | 400 | — | Running text, ~60ch measure |
 | `caption` | body | 14px / 1.45 | 400 | — | Stat labels, fine print |
@@ -315,13 +315,13 @@ SectionHeading, then two columns (gap `space-8`), each an `h3` eyebrow-styled li
 Two columns 5/7. Left: SectionHeading and the START A SEARCH primary (with arrow, gap `space-6`) with `position: sticky; top: calc(header + var(--space-7))`. Right: three stacked cards (gap `space-5`) — the first two as Approach cards on `surface`; the third on `surface-deep` with the two corner glows of §7.7, `line-deep` border, title "AI can't read people." in `ink-inverse` with "We can." in `emerald-300`, body `ink-inverse-muted`. ≤ 860px: one column, heading not sticky.
 
 ### 7.11 Team, People and TeamCard
-**Core team** (`Team.astro`, `#team`): SectionHeading, then a grid (3 columns, 2 ≤ 860px, 1 ≤ 560px, gap `space-5`): a TeamCard per founder, then the warm card (`surface-blush`, `radius-lg`, padding `space-6`, the page's one blush card): a 32px Gem at the top, "A **boutique** team for…" in Geologica 300 26/1.25 `ink` with the strong word 700, the body in `t-body ink-muted`, and the TALK TO US primary at the bottom. At ≤ 860px the warm card spans the full row under the portraits.
+**Core team** (`Team.astro`, `#team`): SectionHeading, then a grid (3 columns, 2 ≤ 860px, 1 ≤ 560px, gap `space-5`): a TeamCard per core-team member, then the warm card (`surface-blush`, `radius-lg`, padding `space-6`, the page's one blush card): a 32px Gem at the top, "A **boutique** team for…" in Geologica 300 26/1.25 `ink` with the strong word 700, the body in `t-body ink-muted`, and the TALK TO US primary at the bottom. At ≤ 860px the warm card spans the full row under the portraits.
 
 **Team** (`People.astro`, `#people`): SectionHeading, then a grid of TeamCards with `caption="below"`: 5 columns, 2 ≤ 960px (also on phones, gap `space-6` × `space-4`).
 
 **TeamCard**: `<article>` with a 4:5 `.frame` (`radius-lg`, `overflow: hidden`).
-- With photo: `<Picture>` AVIF/WebP, `object-fit: cover`. Portraits are pre-cropped to 4:5 with the eye line at 41.5% from the top (§12), so faces align across cards and `object-position` stays centred. Widths 320/480/640, never above the source width (a smaller source adds its own width instead). `sizes` comes from the grid: founders `(max-width: 560px) calc(100vw - 32px), (max-width: 860px) 50vw, 360px`; team `(max-width: 960px) calc(50vw - 28px), 213px`. Lazy. Alt is "Portrait of {name}" unless the member has an `alt` (TeamMate). With motion allowed, the photo zooms to 1.04 on card hover.
-- `caption="overlay"` (founders): the caption sits at the bottom of the photo over `linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 92%, transparent), transparent)`, padding `space-5`: `h3.t-card-title ink-inverse` name, `p.t-eyebrow emerald-300` role; LinkedIn icon button (44×44, `surface-deep-raised`, `radius-md`, focus ring `violet-300`, `aria-label="<name> on LinkedIn"`) at the right.
+- With photo: `<Picture>` AVIF/WebP, `object-fit: cover`. Portraits are pre-cropped to 4:5 with the eye line at 41.5% from the top (§12), so faces align across cards and `object-position` stays centred. Widths 320/480/640, never above the source width (a smaller source adds its own width instead). `sizes` comes from the grid: core team `(max-width: 560px) calc(100vw - 32px), (max-width: 860px) 50vw, 360px`; team `(max-width: 960px) calc(50vw - 28px), 213px`. Lazy. Alt is "Portrait of {name}" unless the member has an `alt` (TeamMate). With motion allowed, the photo zooms to 1.04 on card hover.
+- `caption="overlay"` (core team): the caption sits at the bottom of the photo over `linear-gradient(to top, color-mix(in srgb, var(--surface-deep) 92%, transparent), transparent)`, padding `space-5`: `h3.t-card-title ink-inverse` name, `p.t-eyebrow emerald-300` role; LinkedIn icon button (44×44, `surface-deep-raised`, `radius-md`, focus ring `violet-300`, `aria-label="<name> on LinkedIn"`) at the right.
 - `caption="below"` (team): the photo stays whole; under it, padding-top `space-4`, the name (`card-title` at 20px, `ink`) and role (`t-eyebrow aqua-700`), with the LinkedIn button (light: `surface`, `line` border, `ink` icon, `violet-600` border on hover) top-aligned beside them.
 - Placeholder (no photo): the frame gets `linear-gradient(160deg, var(--surface-mist), var(--surface-blush))` and a `line` border, a centred 64px Gem and the caption "Photo coming soon" (`t-caption ink-muted`); an overlay caption switches to `ink`/`aqua-700` with no gradient; no LinkedIn button when `linkedin` is null.
 
@@ -414,7 +414,7 @@ export const notFound: Heading & { cta: Link };
 export const footer = { blurb, partnerTitle, partner: Link[7], contactsTitle, emailHref, copyright(year), tagline };
 ```
 
-Copy values come from requirements §5.4. The founders, in order (the Team section's `people.members` follow the same shape; TeamMate has no LinkedIn URL):
+Copy values come from requirements §5.4. The core team, in order (the Team section's `people.members` follow the same shape; TeamMate has no LinkedIn URL):
 
 ```ts
 import vlada from "../assets/team/vlada-havriushova.jpg";
@@ -423,12 +423,12 @@ import alona from "../assets/team/alona-zolotoverkha.jpg";
 members: [
   { name: "Vlada Havriushova", role: "Co-Founder", photo: vlada,
     linkedin: "https://www.linkedin.com/in/vlada-havriushova-50093914b/" },
-  { name: "Alona Zolotoverkha", role: "Co-Founder", photo: alona,
+  { name: "Alona Zolotoverkha", role: "Head of Recruitment", photo: alona,
     linkedin: "https://www.linkedin.com/in/alenazolotoverkha/" },
 ],
 ```
 
-Adding a member: prepare the portrait (§12), put it in `src/assets/team/`, import it and add an entry to `team.members` (founders) or `people.members` (Team). Only people the owner has supplied (requirements §5.2).
+Adding a member: prepare the portrait (§12), put it in `src/assets/team/`, import it and add an entry to `team.members` (Core team) or `people.members` (Team). Only people the owner has supplied (requirements §5.2).
 
 ## 9. Client-side behaviour
 
