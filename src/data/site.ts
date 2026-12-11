@@ -356,7 +356,7 @@ export const team: Heading & {
   card: { title: { before: string; strong: string; after: string }; body: string; cta: Link };
 } = {
   eyebrow: "Core team",
-  title: { lead: "The founders", strong: "behind every search." },
+  title: { lead: "The team", strong: "behind every search." },
   photoPending: "Photo coming soon",
   members: [
     {
@@ -367,7 +367,7 @@ export const team: Heading & {
     },
     {
       name: "Alona Zolotoverkha",
-      role: "Co-Founder",
+      role: "Head of Recruitment",
       photo: alona,
       linkedin: "https://www.linkedin.com/in/alenazolotoverkha/",
     },

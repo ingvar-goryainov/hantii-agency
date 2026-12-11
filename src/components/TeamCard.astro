@@ -1,7 +1,7 @@
 ---
 /**
  * Team member card (FR-09, FR-19): a 4:5 portrait with the name and role either over a
- * surface-deep gradient with a LinkedIn button (founders) or under the photo, so the photo
+ * surface-deep gradient with a LinkedIn button (core team) or under the photo, so the photo
  * stays whole (team). Without a photo it shows the placeholder state.
  */
 import { Picture } from "astro:assets";
@@ -82,7 +82,7 @@ const widths = photo
 
   .who { display: grid; gap: var(--space-2); }
 
-  /* Overlay (founders): name and role over a surface-deep gradient at the bottom of the photo. */
+  /* Overlay (core team): name and role over a surface-deep gradient at the bottom of the photo. */
   .member--overlay { border-radius: var(--radius-lg); overflow: hidden; isolation: isolate; }
   .member--overlay .caption {
     position: absolute;

@@ -64,7 +64,7 @@ Section IDs in brackets are the page anchors.
 | FR-06 | **Our domain** [`#domain`] — heading plus two lists: Industries (Web3 & Crypto, FinTech, iGaming, AI & Deep Tech) and Functions (Product, Growth, Engineering & Tech), each row with a line icon in a tile. |
 | FR-07 | **Our approach** [`#approach`] — on the mist ground; heading plus four principle cards, each with the gem marker, a title and a short body. |
 | FR-08 | **Why choose us** [`#why`] — an intro column with a START A SEARCH button (to `#contacts`) that stays in view (sticky) while three items scroll past on desktop; the third item is a dark panel carrying "AI can't read people. We can." Stacks to one column on narrow screens. |
-| FR-09 | **Core team** [`#team`] — heading, a card per founder (4:5 portrait with name, role and LinkedIn button over it), then the one warm card: "A **boutique** team…", a line of body copy and TALK TO US (to `#contacts`). A member without a photo shows the placeholder state (gem on a mist-to-blush ground, "Photo coming soon"); a member without a LinkedIn URL shows no button. |
+| FR-09 | **Core team** [`#team`] — heading, a card per core-team member (4:5 portrait with name, role and LinkedIn button over it), then the one warm card: "A **boutique** team…", a line of body copy and TALK TO US (to `#contacts`). A member without a photo shows the placeholder state (gem on a mist-to-blush ground, "Photo coming soon"); a member without a LinkedIn URL shows no button. |
 | FR-10 | **Contacts** [`#contacts`] — dark panel with heading, lede, three rows (email as selectable text with a Copy button, LinkedIn, Instagram) and the contact form (FR-20). Copy puts `team@alvatii.com` on the clipboard and announces "Copied" to screen readers; if copying is unavailable the button is hidden and the email stays selectable. |
 | FR-11 | **Footer** — mist ground; logo and a one-line description; Partner links (About us, Our domain, Cases, Our approach, Core team, Team); Contacts (email, LinkedIn, Instagram); "© {year} Alvatii Partner. All rights reserved." and "Recruiting for FinTech · Web3 · iGaming · AI". |
 | FR-12 | **404** — branded page for any unknown path, served with HTTP 404, with a way back to the homepage. |
@@ -104,7 +104,7 @@ Core team (supplied by the owner 2026-09-27), in this order:
 | Name | Role | LinkedIn | Portrait |
 | --- | --- | --- | --- |
 | Vlada Havriushova | Co-Founder | https://www.linkedin.com/in/vlada-havriushova-50093914b/ | `src/assets/team/vlada-havriushova.jpg` |
-| Alona Zolotoverkha | Co-Founder | https://www.linkedin.com/in/alenazolotoverkha/ | `src/assets/team/alona-zolotoverkha.jpg` |
+| Alona Zolotoverkha | Head of Recruitment | https://www.linkedin.com/in/alenazolotoverkha/ | `src/assets/team/alona-zolotoverkha.jpg` |
 
 Team (supplied by the owner 2026-10-23), in this order:
 
@@ -188,8 +188,8 @@ The source of truth for wording is `src/data/site.ts`; this deck records the app
 
 **Core team**
 - Eyebrow: Core team
-- Title: The founders **behind every search.**
-- Founder cards: Vlada Havriushova — Co-Founder · Alona Zolotoverkha — Co-Founder (§5.2), each with a LinkedIn button.
+- Title: The team **behind every search.**
+- Core team cards: Vlada Havriushova — Co-Founder · Alona Zolotoverkha — Head of Recruitment (§5.2), each with a LinkedIn button.
 - Warm card: A **boutique** team for FinTech, MarTech and digital-driven businesses. — From the first key hires to the first 100+ employees, every search is run by the people you meet on the first call. — TALK TO US
 
 **Team**
