@@ -89,3 +89,13 @@ These come from the Alvatii design system. Breaking one means the change is wron
 ## Out of scope unless the user asks
 
 Any backend (the contact form only hands off to the visitor's email app), analytics or cookies, a CMS or blog, extra languages, client logos or testimonials, and dark mode (the design system defines one light theme). The reasons are in `docs/requirements.md` §2–3.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues on ingvar-goryainov/hantii-agency, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the repo root plus `docs/adr/`, both created when first needed. See `docs/agents/domain.md`.
